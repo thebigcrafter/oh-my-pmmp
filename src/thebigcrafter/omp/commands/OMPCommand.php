@@ -15,6 +15,7 @@ namespace thebigcrafter\omp\commands;
 
 use CortexPE\Commando\BaseCommand;
 use pocketmine\command\CommandSender;
+use pocketmine\player\Player;
 use thebigcrafter\omp\commands\subcommands\DisableCommand;
 use thebigcrafter\omp\commands\subcommands\EnableCommand;
 use thebigcrafter\omp\commands\subcommands\ExtractCommand;
@@ -25,6 +26,7 @@ use thebigcrafter\omp\commands\subcommands\ShowCommand;
 use thebigcrafter\omp\commands\subcommands\UpdateCommand;
 use thebigcrafter\omp\commands\subcommands\UpgradeCommand;
 use thebigcrafter\omp\commands\subcommands\VersionCommand;
+use thebigcrafter\omp\forms\PluginBrowserForm;
 
 class OMPCommand extends BaseCommand
 {
@@ -55,6 +57,11 @@ class OMPCommand extends BaseCommand
      */
     public function onRun(CommandSender $sender, string $aliasUsed, array $args) : void
     {
+        if ($sender instanceof Player) {
+            PluginBrowserForm::open($sender);
+            return;
+        }
+
         $this->sendUsage();
     }
 }

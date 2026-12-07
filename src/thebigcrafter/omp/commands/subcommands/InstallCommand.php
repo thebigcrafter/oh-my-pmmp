@@ -27,6 +27,7 @@ use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
 use thebigcrafter\omp\utils\Internet;
+use thebigcrafter\omp\utils\Utils;
 use function is_null;
 
 class InstallCommand extends BaseSubCommand
@@ -36,26 +37,39 @@ class InstallCommand extends BaseSubCommand
      */
     public function onRun(CommandSender $sender, string $aliasUsed, array $args) : void
     {
-        $name = $args["name"];
-        $version = $args["version"] ?? null;
+        self::installPlugin($sender, $args["name"], $args["version"] ?? null);
+    }
 
+    /**
+     * Run the install flow shared by the command and the in-game browser.
+     */
+    public static function installPlugin(CommandSender $sender, string $name, ?string $version = null) : void
+    {
         $plugin = PoggitPluginsPool::getItem($name);
 
-        if(!PoggitHelper::pluginExist($name)) {
+        if (!PoggitHelper::pluginExist($name)) {
             $sender->sendMessage(Language::translate("commands.install.failed_1", ["name" => $name]));
             return;
         }
 
         $pluginVersion = $plugin->getVersion($version);
-
         if (is_null($pluginVersion["plugin"])) {
             $sender->sendMessage(Language::translate("commands.install.failed_2", ["version" => (string) $version]));
             return;
         }
 
         $info = $pluginVersion["plugin"];
-        // aka $version if user provides a specified version
         $latestVersion = (string) $pluginVersion["version"];
+        $api = $info->getSupportedAPI();
+        $serverApi = OhMyPMMP::getInstance()->getServer()->getApiVersion();
+        if (!Utils::isVersionInRange($serverApi, $api->getMinimumSupportedVersion(), $api->getMaximumSupportedVersion())) {
+            $sender->sendMessage(Language::translate("commands.install.incompatible", [
+                "name" => $name,
+                "serverApi" => $serverApi,
+                "pluginApi" => $api->getMinimumSupportedVersion() . " -> " . $api->getMaximumSupportedVersion()
+            ]));
+            return;
+        }
 
         Await::f2c(function () use ($latestVersion, $name, $sender, $info) : Generator {
             try {
@@ -64,7 +78,6 @@ class InstallCommand extends BaseSubCommand
                 $pharPath = Path::join(OhMyPMMP::getInstance()->getServer()->getDataPath(), "plugins", "$name.phar");
                 yield from PharHelper::create($pharPath, $res);
                 $sender->sendMessage(Language::translate("commands.install.successfully", ["name" => $name, "version" => $latestVersion]));
-
             } catch (Exception $e) {
                 $sender->sendMessage(Language::translate("messages.operation.failed", ["reason" => $e->getMessage()]));
             }

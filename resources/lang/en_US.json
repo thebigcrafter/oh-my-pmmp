@@ -33,6 +33,7 @@
 
     "commands.install.failed_1": "{{name}} not found",
     "commands.install.failed_2": "{{version}} not found",
+    "commands.install.incompatible": "{{name}} supports API {{pluginApi}}; this server uses {{serverApi}}",
     "commands.install.successfully": "Installed {{name}} v{{version}} successfully",
 
     "commands.extract.failed": "{{name}} not found",
@@ -45,5 +46,18 @@
     "commands.disable.successfully": "Disabled {{name}} successfully",
 
     "commands.upgrade.failed": "{{name}} not found",
-    "commands.upgrade.successfully": "Upgraded {{name}} successfully"
+    "commands.upgrade.successfully": "Upgraded {{name}} successfully",
+
+    "forms.groups.title": "Browse plugins",
+    "forms.groups.content": "Choose a group",
+    "forms.plugins.title": "Plugins in {{group}}",
+    "forms.plugins.content": "Choose a plugin",
+    "forms.versions.title": "Versions of {{plugin}}",
+    "forms.versions.content": "Choose a version",
+    "forms.actions.title": "{{plugin}} v{{version}}",
+    "forms.actions.content": "Choose an action",
+    "forms.actions.info": "Show information",
+    "forms.actions.install": "Install",
+    "forms.no_plugins": "No plugins are available. Run /omp update and try again.",
+    "forms.install.no_permission": "You do not have permission to install plugins."
 }
