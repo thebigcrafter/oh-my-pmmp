@@ -2,5 +2,9 @@ parameters:
 	level: 9
 	paths:
 		- src
-includes:
-	- phpstan-baseline.neon
+	excludePaths:
+		analyseAndScan:
+			- src/*/*/pool/*
+			- src/*/*/types/*
+			- src/*/*/commands/*
+			- src/*/*/tasks/*

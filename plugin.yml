@@ -1,10 +1,10 @@
 name: oh-my-pmmp
 author: thebigcrafter
-version: 2.0.0-alpha
+version: 2023.12.1
 load: STARTUP
 description: A plugin manager for PocketMine-MP
-api: 5.0.0
-main: thebigcrafter\OhMyPMMP\OhMyPMMP
+api: [5.0.0]
+main: thebigcrafter\omp\OhMyPMMP
 
 permissions:
   oh-my-pmmp.cmds:
@@ -33,4 +33,13 @@ permissions:
     default: op
   oh-my-pmmp.upgrade:
     description: Allow players to upgrade plugin
+    default: op
+  oh-my-pmmp.extract:
+    description: Allow players to extract plugin Phar file into a folder
+    default: op
+  oh-my-pmmp.enable:
+    description: Allow players to enable a disabled plugin
+    default: op
+  oh-my-pmmp.disable:
+    description: Allow players to disable a plugin
     default: op

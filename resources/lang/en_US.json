@@ -1,0 +1,63 @@
+{
+    "messages.pool.fetching": "Fetching data from Poggit...",
+    "messages.pool.fetched": "Fetched {{amount}} plugins from Poggit successfully",
+    "messages.operation.failed": "Operation failed: {{reason}}",
+    "messages.new_update": "{{name}} v{{version}} is available for download at {{download_url}}",
+
+    "commands.version.message_1": "OMP v{{version}}",
+    "commands.version.message_2": "PHP v{{phpVersion}} {{arch}}",
+
+    "commands.remove.successfully": "{{name}} was removed successfully, please restart the server to apply changes",
+    "commands.remove.failed": "{{name}} not found",
+
+    "commands.list.form.name": "Name: {{name}}",
+    "commands.list.form.license": "License: {{license}}",
+    "commands.list.form.versions": "Versions: {{versions}}",
+
+    "commands.show.failed_1": "{{name}} not found",
+    "commands.show.failed_2": "{{version}} not found",
+    "commands.show.form.name": "Name: {{name}}",
+    "commands.show.form.versions": "Available versions: {{versions}}",
+    "commands.show.form.version": "Version: {{version}}",
+    "commands.show.form.license": "License: {{license}}",
+    "commands.show.form.homepage": "Homepage: {{homepage}}",
+    "commands.show.form.download_url": "Download URL: {{download_url}}",
+    "commands.show.form.downloads": "Downloads: {{downloads}}",
+    "commands.show.form.score": "Score: {{score}}",
+    "commands.show.form.description_url": "Description URL: {{description_url}}",
+    "commands.show.form.changelog_url": "Changelog URL: {{changelog_url}}",
+    "commands.show.form.api": "Supports from {{from}} to {{to}}",
+    "commands.show.form.deps": "Dependencies: ",
+    "commands.show.form.dep_1": "[OPTIONAL] {{name}} v{{version}}",
+    "commands.show.form.dep_2": "[REQUIRED] {{name}} v{{version}}",
+
+    "commands.install.failed_1": "{{name}} not found",
+    "commands.install.failed_2": "{{version}} not found",
+    "commands.install.incompatible": "{{name}} supports API {{pluginApi}}; this server uses {{serverApi}}",
+    "commands.install.successfully": "Installed {{name}} v{{version}} successfully",
+
+    "commands.extract.failed": "{{name}} not found",
+    "commands.extract.successfully": "Extracted {{name}} successfully",
+
+    "commands.enable.failed": "{{name}} not found",
+    "commands.enable.successfully": "Enabled {{name}} successfully",
+
+    "commands.disable.failed": "{{name}} not found",
+    "commands.disable.successfully": "Disabled {{name}} successfully",
+
+    "commands.upgrade.failed": "{{name}} not found",
+    "commands.upgrade.successfully": "Upgraded {{name}} successfully",
+
+    "forms.groups.title": "Browse plugins",
+    "forms.groups.content": "Choose a group",
+    "forms.plugins.title": "Plugins in {{group}}",
+    "forms.plugins.content": "Choose a plugin",
+    "forms.versions.title": "Versions of {{plugin}}",
+    "forms.versions.content": "Choose a version",
+    "forms.actions.title": "{{plugin}} v{{version}}",
+    "forms.actions.content": "Choose an action",
+    "forms.actions.info": "Show information",
+    "forms.actions.install": "Install",
+    "forms.no_plugins": "No plugins are available. Run /omp update and try again.",
+    "forms.install.no_permission": "You do not have permission to install plugins."
+}

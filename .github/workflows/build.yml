@@ -1,0 +1,34 @@
+name: Build
+
+on:
+  push:
+
+jobs:
+  build-phar:
+    name: Build PHAR file
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP 🐘
+        uses: pmmp/setup-php-action@3.2.0
+        with:
+          php-version: 8.2
+          install-path: "./bin"
+          pm-version-major: "5"
+  
+      - uses: SOF3/pharynx@v0.1
+        id: pharynx
+        with:
+          pharynx-version: "0.3.6"
+
+      - run: mv ${{steps.pharynx.outputs.output-phar}} ./oh-my-pmmp.phar
+            
+      - uses: actions/upload-artifact@v7
+        with:
+          name: oh-my-pmmp
+          path: ./oh-my-pmmp.phar

@@ -1,10 +1,4 @@
+language: en_US
 
-# Available languages
-availableLanguages: [eng, vie, rus, ukr] # DON'T DELETE THIS LINE
-
-# Plugin default language
-language: eng
-
-# Developer Mode
-# If true, some advanced features like downloading plugins as a folder and other features for developers will be enabled.
-devMode: false
+pluginsPerPage: 10
+skipIncompatiblePlugins: true # It will skip caching outdated API plugins if it is set to true

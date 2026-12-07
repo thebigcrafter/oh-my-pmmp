@@ -7,39 +7,22 @@ on:
 jobs:
   phpstan:
     name: PHPStan analysis
-    runs-on: ${{ matrix.image }}
+    runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
-      matrix:
-        image: [ubuntu-latest]
-        php: ["8.1"]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Setup PHP 🐘
-        uses: pmmp/setup-php-action@2.0.0
+        uses: pmmp/setup-php-action@3.2.0
         with:
-          php-version: ${{ matrix.php }}
+          php-version: 8.2
           install-path: "./bin"
           pm-version-major: "5"
 
-      - name: Get Composer cache directory 📁
-        id: composer-cache
-        run: |
-          echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-
-      - name: Cache dependencies 📦
-        uses: actions/cache@v3
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-composer-
-
-      - name: Install dependencies ⬇️
-        run: composer install --prefer-dist
+      - uses: "ramsey/composer-install@v4"
 
       - name: Run PHPStan 🔍
         run: composer run-script analyse
@@ -52,12 +35,12 @@ jobs:
       fail-fast: false
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Setup PHP 🐘
-        uses: shivammathur/setup-php@2.25.5
+        uses: shivammathur/setup-php@2.40.0
         with:
-          php-version: 8.1
+          php-version: 8.2
           tools: php-cs-fixer
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -3,25 +3,25 @@
     "description": "A plugin manager for PocketMine-MP downloads plugin from PocketMine-MP official plugin repository",
     "type": "project",
     "require": {
-        "php": "^8.1",
-        "dktapps/pmforms": "dev-master",
-        "pocketmine/pocketmine-mp": "^5.0",
-        "sof3/await-generator": "^3.4.3",
-        "thebigcrafter/commando": "dev-master",
-        "thebigcrafter/hydrogen": "^1.0"
+        "dktapps/pmforms": "^2.3.0",
+        "php": "^8.2",
+        "sof3/await-generator": "^3.6",
+        "thebigcrafter/commando": "dev-master"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.17",
-        "phpstan/phpstan": "^1.4"
+        "friendsofphp/php-cs-fixer": "^3.40",
+        "phpstan/phpstan": "^2.4",
+        "pocketmine/pocketmine-mp": "^5.8"
     },
     "license": "GPL-3.0-only",
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "optimize-autoloader": true
     },
     "autoload": {
-        "classmap": [
-            "src"
-        ]
+        "psr-4": {
+            "thebigcrafter\\omp\\": "src/thebigcrafter/omp"
+        }
     },
     "authors": [
         {
