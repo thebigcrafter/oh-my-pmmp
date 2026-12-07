@@ -32,21 +32,17 @@ class Utils
 	}
 
 	/**
-	 * <p>Check if the major version in range</p>
-	 * <p>For example, if <i>$minVersion = 5</i>, <i>$maxVersion = 5</i>, return true if version is 5.X.X, otherwise false</p>
+	 * <p>Check whether a version falls within the supported API range</p>
+	 * <p>For example, if the range is <i>5.0.0</i> to <i>5.10.0</i>, a server API version of <i>5.9.0</i> returns true</p>
 	 *
 	 * @param string $checkVersion
 	 * @param string $minVersion
 	 * @param string $maxVersion
 	 * @return bool
 	 */
-	public static function isMajorVersionInRange(string $checkVersion, string $minVersion, string $maxVersion) : bool
+	public static function isVersionInRange(string $checkVersion, string $minVersion, string $maxVersion) : bool
 	{
-		$checkMajor = (int) explode('.', $checkVersion)[0];
-		$minMajor = (int) explode('.', $minVersion)[0];
-		$maxMajor = (int) explode('.', $maxVersion)[0];
-
-		return $checkMajor >= $minMajor && $checkMajor <= $maxMajor;
+		return version_compare($checkVersion, $minVersion, ">=") && version_compare($checkVersion, $maxVersion, "<=");
 	}
 
 }
