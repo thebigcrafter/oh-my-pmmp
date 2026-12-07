@@ -16,7 +16,6 @@ namespace thebigcrafter\omp\trait;
 use thebigcrafter\omp\OhMyPMMP;
 
 trait SingletonTrait{
-    /** @var OhMyPMMP|null */
     private static ?OhMyPMMP $instance = null;
 
     private static function make() : OhMyPMMP{
