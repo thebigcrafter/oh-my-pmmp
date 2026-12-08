@@ -56,6 +56,10 @@ class EnableCommand extends BaseSubCommand
             $sender->sendMessage(Language::translate("commands.enable.failed", ["name" => $name]));
             return;
         }
+        if (Filesystem::exists($newPluginFilePath)) {
+            $sender->sendMessage(Language::translate("commands.enable.already_exists", ["name" => $name]));
+            return;
+        }
 
         Await::f2c(function () use ($oldPluginFilePath, $newPluginFilePath, $name, $sender) : Generator {
             try {

@@ -61,10 +61,12 @@
 
     "commands.enable.description": "Enable a disabled plugin.",
     "commands.enable.failed": "{{name}} not found",
+    "commands.enable.already_exists": "{{name}} is already enabled; its disabled copy was left untouched.",
     "commands.enable.successfully": "Enabled {{name}} successfully",
 
     "commands.disable.description": "Disable a plugin.",
     "commands.disable.failed": "{{name}} not found",
+    "commands.disable.already_exists": "{{name}} is already disabled; its enabled copy was left untouched.",
     "commands.disable.successfully": "Disabled {{name}} successfully",
 
     "commands.upgrade.description": "Upgrade a plugin to the latest compatible version.",

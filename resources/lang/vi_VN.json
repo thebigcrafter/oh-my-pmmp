@@ -61,10 +61,12 @@
 
     "commands.enable.description": "Bật plugin đang bị tắt.",
     "commands.enable.failed": "Không tìm thấy {{name}}",
+    "commands.enable.already_exists": "{{name}} đã được bật; bản đang tắt được giữ nguyên.",
     "commands.enable.successfully": "Đã bật {{name}} thành công",
 
     "commands.disable.description": "Tắt plugin.",
     "commands.disable.failed": "Không tìm thấy {{name}}",
+    "commands.disable.already_exists": "{{name}} đã được tắt; bản đang bật được giữ nguyên.",
     "commands.disable.successfully": "Đã tắt {{name}} thành công",
 
     "commands.upgrade.description": "Nâng cấp plugin lên phiên bản mới nhất tương thích.",
