@@ -19,6 +19,7 @@ use Generator;
 use SOFe\AwaitGenerator\Await;
 use Symfony\Component\Filesystem\Path;
 use thebigcrafter\omp\OhMyPMMP;
+use thebigcrafter\omp\pool\InstalledPluginsPool;
 use thebigcrafter\omp\types\PluginType;
 use thebigcrafter\omp\utils\Filesystem;
 use thebigcrafter\omp\utils\Utils;
@@ -48,6 +49,7 @@ class PluginHelper
                 $pluginDataFolder = Path::join(OhMyPMMP::getInstance()->getDataFolder(), "..", $name);
                 Await::g2c(Filesystem::remove($pluginDataFolder));
             }
+            InstalledPluginsPool::refresh();
             $resolve(true);
         });
     }

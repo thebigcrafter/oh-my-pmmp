@@ -18,6 +18,7 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Filesystem\Path;
 use thebigcrafter\omp\commands\OMPCommand;
 use thebigcrafter\omp\helpers\UpdateChecker;
+use thebigcrafter\omp\pool\InstalledPluginsPool;
 use thebigcrafter\omp\tasks\FetchDataTask;
 use thebigcrafter\omp\trait\SingletonTrait;
 use function rtrim;
@@ -62,11 +63,11 @@ class OhMyPMMP extends PluginBase
     }
 
     /**
-     * Fetch the Poggit Archive plugin catalog
-     * TODO: fetch installed plugins and upgradable plugins
+     * Fetch the Poggit Archive catalog and refresh installed plugin upgrade status.
      */
     public function fetchData() : void
     {
+        InstalledPluginsPool::refresh();
         $this->getLogger()->info(Language::translate("messages.pool.fetching", []));
         $this->getServer()->getAsyncPool()->submitTask(new FetchDataTask());
     }

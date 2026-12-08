@@ -19,6 +19,7 @@ use pocketmine\player\Player;
 use thebigcrafter\omp\commands\subcommands\DisableCommand;
 use thebigcrafter\omp\commands\subcommands\EnableCommand;
 use thebigcrafter\omp\commands\subcommands\ExtractCommand;
+use thebigcrafter\omp\commands\subcommands\InstalledCommand;
 use thebigcrafter\omp\commands\subcommands\InstallCommand;
 use thebigcrafter\omp\commands\subcommands\ListCommand;
 use thebigcrafter\omp\commands\subcommands\RemoveCommand;
@@ -38,6 +39,7 @@ class OMPCommand extends BaseCommand
             new VersionCommand($this->getOwningPlugin(), "version", "Print oh-my-pmmp and PHP version", ["v", "-v", "--version"]),
             new RemoveCommand($this->getOwningPlugin(), "remove", "Remove a plugin", ["r", "-r", "--remove"]),
             new ListCommand($this->getOwningPlugin(), "list", "List available plugins", ["l", "-l", "--list"]),
+            new InstalledCommand($this->getOwningPlugin(), "installed", "List installed plugins and available upgrades", ["il"]),
             new ShowCommand($this->getOwningPlugin(), "show", "Get details about a plugin", ["s", "-s", "--show"]),
             new InstallCommand($this->getOwningPlugin(), "install", "Install a plugin", ["i", "-i", "--install"]),
             new ExtractCommand($this->getOwningPlugin(), "extract", "Extract a plugin", ["e", "-e", "--extract"]),

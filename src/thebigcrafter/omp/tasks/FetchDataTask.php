@@ -19,6 +19,7 @@ use pocketmine\utils\InternetRequestResult;
 use thebigcrafter\omp\constants\PoggitArchive;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
+use thebigcrafter\omp\pool\InstalledPluginsPool;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
 use thebigcrafter\omp\types\API;
 use thebigcrafter\omp\types\Dependency;
@@ -123,6 +124,7 @@ class FetchDataTask extends AsyncTask
         }
 
         PoggitPluginsPool::replacePool($plugins);
+        InstalledPluginsPool::refresh();
         OhMyPMMP::getInstance()->getLogger()->info(Language::translate("messages.pool.fetched", ["amount" => count($plugins)]));
     }
 }

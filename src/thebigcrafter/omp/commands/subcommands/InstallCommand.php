@@ -25,6 +25,7 @@ use thebigcrafter\omp\helpers\PharHelper;
 use thebigcrafter\omp\helpers\PoggitHelper;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
+use thebigcrafter\omp\pool\InstalledPluginsPool;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
 use thebigcrafter\omp\utils\Internet;
 use thebigcrafter\omp\utils\Utils;
@@ -82,6 +83,7 @@ class InstallCommand extends BaseSubCommand
 
                 $pharPath = Path::join(OhMyPMMP::getInstance()->getServer()->getDataPath(), "plugins", "$name.phar");
                 yield from PharHelper::create($pharPath, $res);
+                InstalledPluginsPool::refresh();
                 $sender->sendMessage(Language::translate("commands.install.successfully", ["name" => $name, "version" => $latestVersion]));
             } catch (Exception $e) {
                 $sender->sendMessage(Language::translate("messages.operation.failed", ["reason" => $e->getMessage()]));

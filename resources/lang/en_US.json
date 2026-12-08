@@ -14,6 +14,10 @@
     "commands.list.form.license": "License: {{license}}",
     "commands.list.form.versions": "Versions: {{versions}}",
 
+    "commands.installed.empty": "No installed plugins were found.",
+    "commands.installed.entry": "{{name}} v{{installedVersion}}",
+    "commands.installed.update": "  Update available: v{{availableVersion}}. Use /omp upgrade {{name}}.",
+
     "commands.show.failed_1": "{{name}} not found",
     "commands.show.failed_2": "{{version}} not found",
     "commands.show.form.name": "Name: {{name}}",

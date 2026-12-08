@@ -22,7 +22,6 @@ use pocketmine\command\CommandSender;
 use SOFe\AwaitGenerator\Await;
 use thebigcrafter\omp\helpers\PluginHelper;
 use thebigcrafter\omp\Language;
-use thebigcrafter\omp\OhMyPMMP;
 
 class UpgradeCommand extends BaseSubCommand
 {
@@ -48,9 +47,10 @@ class UpgradeCommand extends BaseSubCommand
                 yield from PluginHelper::remove($name, false);
             } catch (Exception $e) {
                 $sender->sendMessage(Language::translate("commands.upgrade.failed", ["name" => $name]));
+                return;
             }
+
+            InstallCommand::installPlugin($sender, $name);
         });
-        OhMyPMMP::getInstance()->getServer()->dispatchCommand($sender, "omp i $name");
-        return;
     }
 }
