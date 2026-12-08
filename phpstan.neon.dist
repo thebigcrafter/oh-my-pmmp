@@ -2,9 +2,3 @@ parameters:
 	level: 9
 	paths:
 		- src
-	excludePaths:
-		analyseAndScan:
-			- src/*/*/pool/*
-			- src/*/*/types/*
-			- src/*/*/commands/*
-			- src/*/*/tasks/*
