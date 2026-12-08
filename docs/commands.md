@@ -7,7 +7,7 @@ editLink: true
 
 ### `omp`
 
-- Oh My PMMP provides omp command to allow you to install, upgrade, remove, etc. plugins from Poggit  
+- Oh My PMMP provides omp commands to manage plugins from the archived Poggit release catalog. The catalog contains historical approved releases and is not a live registry.
 - To use all commands of Oh My PMMP, use `oh-my-pmmp.cmds` permission.
 
 #### Usage

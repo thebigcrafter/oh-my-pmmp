@@ -16,7 +16,7 @@ namespace thebigcrafter\omp\tasks;
 use pocketmine\scheduler\AsyncTask;
 use pocketmine\utils\Internet;
 use pocketmine\utils\InternetRequestResult;
-use thebigcrafter\omp\constants\Poggit;
+use thebigcrafter\omp\constants\PoggitArchive;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
@@ -25,8 +25,10 @@ use thebigcrafter\omp\types\Dependency;
 use thebigcrafter\omp\types\Plugin;
 use thebigcrafter\omp\types\PluginVersion;
 use thebigcrafter\omp\utils\Utils;
-use function array_map;
 use function count;
+use function is_array;
+use function is_numeric;
+use function is_string;
 use function json_decode;
 use function strval;
 
@@ -34,22 +36,45 @@ class FetchDataTask extends AsyncTask
 {
     public function onRun() : void
     {
-        $res = Internet::getURL(Poggit::REPO_URL);
-
-        if (!$res instanceof InternetRequestResult) {
+        $releasesResponse = Internet::getURL(PoggitArchive::RELEASES_URL);
+        $downloadsResponse = Internet::getURL(PoggitArchive::DOWNLOADS_URL);
+        if (!$releasesResponse instanceof InternetRequestResult || !$downloadsResponse instanceof InternetRequestResult) {
+            $this->setResult(null);
             return;
         }
 
-        $this->setResult(json_decode($res->getBody(), true));
+        $releases = json_decode($releasesResponse->getBody(), true);
+        $downloads = json_decode($downloadsResponse->getBody(), true);
+        if (!is_array($releases) || !is_array($downloads)) {
+            $this->setResult(null);
+            return;
+        }
+
+        $this->setResult(["releases" => $releases, "downloads" => $downloads]);
     }
 
     public function onCompletion() : void
     {
-        /** @var array<string, array<string>> $data */
         $data = $this->getResult();
+        if (!is_array($data) || !is_array($data["releases"] ?? null) || !is_array($data["downloads"] ?? null)) {
+            OhMyPMMP::getInstance()->getLogger()->warning("Could not load the Poggit Archive catalog; keeping the current catalog data.");
+            return;
+        }
 
-        foreach ($data as $pl) {
-            if (!isset($pl["api"][0])) {
+        $plugins = [];
+        foreach ($data["releases"] as $pl) {
+            if (!is_array($pl)
+                || (!is_string($pl["id"] ?? null) && !is_numeric($pl["id"] ?? null))
+                || !is_string($pl["name"] ?? null)
+                || !is_string($pl["version"] ?? null)
+                || !is_array($pl["api"][0] ?? null)
+                || !is_string($pl["api"][0]["from"] ?? null)
+                || !is_string($pl["api"][0]["to"] ?? null)) {
+                continue;
+            }
+
+            $artifact = PoggitArchive::getVerifiedArtifact($pl, $data["downloads"]);
+            if ($artifact === null) {
                 continue;
             }
 
@@ -57,42 +82,47 @@ class FetchDataTask extends AsyncTask
                 continue;
             }
 
-            if (PoggitPluginsPool::getItem($pl["name"]) === null) {
-                PoggitPluginsPool::addItem($pl["name"], new Plugin($pl["license"] ? $pl["license"] : ""));
-                PoggitPluginsPool::getItem($pl["name"])->addVersion(
-                    $pl["version"],
-                    new PluginVersion(
-                        $pl["html_url"],
-                        $pl["artifact_url"],
-                        $pl["downloads"],
-                        $pl["score"],
-                        $pl["description_url"],
-                        $pl["changelog_url"] ? $pl["changelog_url"] : "",
-                        new API($pl["api"][0]["from"], $pl["api"][0]["to"]),
-                        array_map(function ($dep) {
-                            return new Dependency($dep["name"], $dep["version"], strval($dep["depRelId"]), $dep["isHard"]);
-                        }, $pl["deps"])
-                    )
-                );
-            } else {
-                PoggitPluginsPool::getItem($pl["name"])->addVersion(
-                    $pl["version"],
-                    new PluginVersion(
-                        $pl["html_url"],
-                        $pl["artifact_url"],
-                        $pl["downloads"],
-                        $pl["score"],
-                        $pl["description_url"],
-                        $pl["changelog_url"] ? $pl["changelog_url"] : "",
-                        new API($pl["api"][0]["from"], $pl["api"][0]["to"]),
-                        array_map(function ($dep) {
-                            return new Dependency($dep["name"], $dep["version"], strval($dep["depRelId"]), $dep["isHard"]);
-                        }, $pl["deps"])
-                    )
+            $plugin = $plugins[$pl["name"]] ?? null;
+            if ($plugin === null) {
+                $license = is_string($pl["license"] ?? null) ? $pl["license"] : "";
+                $plugin = new Plugin($license);
+                $plugins[$pl["name"]] = $plugin;
+            }
+
+            $dependencies = [];
+            foreach (is_array($pl["deps"] ?? null) ? $pl["deps"] : [] as $dependency) {
+                if (!is_array($dependency)
+                    || !is_string($dependency["name"] ?? null)
+                    || !is_string($dependency["version"] ?? null)) {
+                    continue;
+                }
+
+                $dependencies[] = new Dependency(
+                    $dependency["name"],
+                    $dependency["version"],
+                    strval($dependency["depRelId"] ?? ""),
+                    (bool) ($dependency["isHard"] ?? false)
                 );
             }
+
+            $releasePage = PoggitArchive::getReleasePageUrl($pl);
+            $plugin->addVersion(
+                $pl["version"],
+                new PluginVersion(
+                    $releasePage,
+                    $artifact["url"],
+                    is_numeric($pl["downloads"] ?? null) ? (int) $pl["downloads"] : 0,
+                    is_numeric($pl["score"] ?? null) ? (int) $pl["score"] : null,
+                    $releasePage,
+                    $releasePage,
+                    new API($pl["api"][0]["from"], $pl["api"][0]["to"]),
+                    $dependencies,
+                    $artifact["sha256"]
+                )
+            );
         }
 
-        OhMyPMMP::getInstance()->getLogger()->info(Language::translate("messages.pool.fetched", ["amount" => count(PoggitPluginsPool::getPool())]));
+        PoggitPluginsPool::replacePool($plugins);
+        OhMyPMMP::getInstance()->getLogger()->info(Language::translate("messages.pool.fetched", ["amount" => count($plugins)]));
     }
 }

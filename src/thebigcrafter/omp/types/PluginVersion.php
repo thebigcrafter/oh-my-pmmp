@@ -25,7 +25,8 @@ class PluginVersion {
         private readonly string $description_url,
         private readonly string $changelog_url,
         private readonly API    $api,
-        private readonly array $deps = []
+        private readonly array $deps,
+        private readonly string $sha256
     ) {}
 
     public function getHtmlUrl() : string {
@@ -33,6 +34,9 @@ class PluginVersion {
     }
     public function getArtifactUrl() : string {
         return $this->artifact_url;
+    }
+    public function getSha256() : string {
+        return $this->sha256;
     }
     public function getDownloads() : int {
         return $this->downloads;

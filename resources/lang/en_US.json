@@ -1,8 +1,8 @@
 {
-    "messages.pool.fetching": "Fetching data from Poggit...",
-    "messages.pool.fetched": "Fetched {{amount}} plugins from Poggit successfully",
+    "messages.pool.fetching": "Fetching the Poggit Archive catalog...",
+    "messages.pool.fetched": "Loaded {{amount}} downloadable plugins from Poggit Archive",
     "messages.operation.failed": "Operation failed: {{reason}}",
-    "messages.new_update": "{{name}} v{{version}} is available for download at {{download_url}}",
+    "messages.new_update": "{{name}} v{{version}} is available in the archive: {{download_url}}",
 
     "commands.version.message_1": "OMP v{{version}}",
     "commands.version.message_2": "PHP v{{phpVersion}} {{arch}}",

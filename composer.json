@@ -1,6 +1,6 @@
 {
     "name": "thebigcrafter/oh-my-pmmp",
-    "description": "A plugin manager for PocketMine-MP downloads plugin from PocketMine-MP official plugin repository",
+    "description": "A PocketMine-MP plugin manager that installs plugins from the archived Poggit release catalog",
     "type": "project",
     "require": {
         "dktapps/pmforms": "^2.3.0",

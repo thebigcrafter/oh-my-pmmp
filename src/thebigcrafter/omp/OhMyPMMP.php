@@ -43,7 +43,7 @@ class OhMyPMMP extends PluginBase
     }
 
     /**
-     * Fetch necessary data such as Poggit plugins list
+     * Fetch the Poggit Archive plugin catalog
      * TODO: fetch installed plugins and upgradable plugins
      */
     public function fetchData() : void

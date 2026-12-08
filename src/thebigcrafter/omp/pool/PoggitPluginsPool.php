@@ -38,6 +38,14 @@ class PoggitPluginsPool
     }
 
     /**
+     * @param array<string, Plugin> $pool
+     */
+    public static function replacePool(array $pool) : void
+    {
+        self::$pool = $pool;
+    }
+
+    /**
      * Find an item by it `name`, return `null` if it hasn't existed
      */
     public static function getItem(string $name) : Plugin|null

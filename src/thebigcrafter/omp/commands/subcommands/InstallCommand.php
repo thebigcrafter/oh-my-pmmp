@@ -28,6 +28,8 @@ use thebigcrafter\omp\OhMyPMMP;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
 use thebigcrafter\omp\utils\Internet;
 use thebigcrafter\omp\utils\Utils;
+use function hash;
+use function hash_equals;
 use function is_null;
 
 class InstallCommand extends BaseSubCommand
@@ -74,6 +76,9 @@ class InstallCommand extends BaseSubCommand
         Await::f2c(function () use ($latestVersion, $name, $sender, $info) : Generator {
             try {
                 $res = yield from Internet::fetch($info->getArtifactUrl());
+                if (!hash_equals($info->getSha256(), hash("sha256", $res))) {
+                    throw new Exception("Downloaded plugin checksum does not match the archive manifest");
+                }
 
                 $pharPath = Path::join(OhMyPMMP::getInstance()->getServer()->getDataPath(), "plugins", "$name.phar");
                 yield from PharHelper::create($pharPath, $res);

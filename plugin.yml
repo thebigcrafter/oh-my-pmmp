@@ -2,7 +2,7 @@ name: oh-my-pmmp
 author: thebigcrafter
 version: 2023.12.1
 load: STARTUP
-description: A plugin manager for PocketMine-MP
+description: A PocketMine-MP plugin manager using the archived Poggit release catalog
 api: [5.0.0]
 main: thebigcrafter\omp\OhMyPMMP
 
