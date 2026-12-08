@@ -23,6 +23,7 @@ $header = <<<'EOF'
 $finder = (new PhpCsFixer\Finder())
     ->ignoreDotFiles(false)
     ->ignoreVCSIgnored(true)
+    ->exclude(['bin'])
     ->in(__DIR__)
 ;
 
