@@ -22,7 +22,6 @@ use pocketmine\command\CommandSender;
 use SOFe\AwaitGenerator\Await;
 use Symfony\Component\Filesystem\Path;
 use thebigcrafter\omp\helpers\PharHelper;
-use thebigcrafter\omp\helpers\PoggitHelper;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
 use thebigcrafter\omp\pool\InstalledPluginsPool;
@@ -55,8 +54,7 @@ class InstallCommand extends BaseSubCommand
         }
 
         $plugin = PoggitPluginsPool::getItem($name);
-
-        if (!PoggitHelper::pluginExist($name)) {
+        if ($plugin === null) {
             $sender->sendMessage(Language::translate($upgrade ? "commands.upgrade.failed" : "commands.install.failed_1", ["name" => $name]));
             return;
         }
