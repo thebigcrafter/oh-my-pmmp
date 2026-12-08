@@ -21,7 +21,13 @@ use SOFe\AwaitGenerator\Await;
 use Symfony\Component\Filesystem\Exception\IOException;
 use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
 use Throwable;
+use function basename;
+use function dirname;
+use function file_put_contents;
+use function is_file;
 use function strlen;
+use function unlink;
+use const LOCK_EX;
 
 class PharHelper
 {
@@ -32,14 +38,44 @@ class PharHelper
     public static function create(string $path, string $content) : Generator
     {
         return yield from Await::promise(function (Closure $resolve, Closure $reject) use ($path, $content) {
+            $filesystem = new SymfonyFilesystem();
+            $temporaryPath = null;
             try {
-                (new SymfonyFilesystem())->dumpFile($path, $content);
-            } catch (IOException $e) {
-                $reject($e);
-                return;
-            }
+                $directory = dirname($path);
+                $prefix = basename($path);
+                $temporaryPath = $filesystem->tempnam($directory, $prefix . ".install-");
+                if (@file_put_contents($temporaryPath, $content, LOCK_EX) !== strlen($content)) {
+                    throw new Exception("Cannot write the downloaded Phar file");
+                }
 
-            $resolve(strlen($content));
+                try {
+                    $filesystem->rename($temporaryPath, $path);
+                } catch (IOException $e) {
+                    if (!is_file($path)) {
+                        throw $e;
+                    }
+
+                    $backupPath = $filesystem->tempnam($directory, $prefix . ".backup-");
+                    @unlink($backupPath);
+                    $filesystem->rename($path, $backupPath);
+                    try {
+                        $filesystem->rename($temporaryPath, $path);
+                    } catch (Throwable $replaceError) {
+                        $filesystem->rename($backupPath, $path);
+                        throw $replaceError;
+                    }
+
+                    @unlink($backupPath);
+                }
+
+                $resolve(strlen($content));
+            } catch (Throwable $e) {
+                $reject($e);
+            } finally {
+                if ($temporaryPath !== null) {
+                    $filesystem->remove($temporaryPath);
+                }
+            }
         });
     }
 
