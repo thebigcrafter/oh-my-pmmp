@@ -21,11 +21,11 @@ use thebigcrafter\omp\types\Plugin;
 
 class PoggitPluginsPool
 {
-    /** @var array{name: string, plugin: Plugin} $pool */
+    /** @var array<string, Plugin> */
     private static array $pool = [];
 
     /**
-     * @return array{name: string, plugin: Plugin}
+     * @return array<string, Plugin>
      */
     public static function getPool() : array
     {

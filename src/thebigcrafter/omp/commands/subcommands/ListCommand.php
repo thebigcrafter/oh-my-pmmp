@@ -20,7 +20,6 @@ use pocketmine\command\CommandSender;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
-use thebigcrafter\omp\types\Plugin;
 use function array_slice;
 use function ceil;
 use function count;
@@ -58,7 +57,6 @@ class ListCommand extends BaseSubCommand
         $totalPages = (int) ceil(count($plugins) / $pluginsPerPage);
         $page = max(0, min($page, max(0, $totalPages - 1)));
         $offset = $page * $pluginsPerPage;
-        /** @var array{name: string, plugin: Plugin} $pluginsOnPage */
         $pluginsOnPage = array_slice($plugins, $offset, $pluginsPerPage);
 
         foreach ($pluginsOnPage as $name => $plugin) {
