@@ -57,14 +57,15 @@ class EnableCommand extends BaseSubCommand
             return;
         }
 
-        Await::f2c(function () use ($oldPluginFilePath, $newPluginFilePath, $sender) : Generator {
+        Await::f2c(function () use ($oldPluginFilePath, $newPluginFilePath, $name, $sender) : Generator {
             try {
                 yield from Filesystem::rename($oldPluginFilePath, $newPluginFilePath);
             } catch (IOException $e) {
                 $sender->sendMessage(Language::translate("messages.operation.failed", ["reason" => $e->getMessage()]));
+                return;
             }
-        });
 
-        $sender->sendMessage(Language::translate("commands.enable.successfully", ["name" => $name]));
+            $sender->sendMessage(Language::translate("commands.enable.successfully", ["name" => $name]));
+        });
     }
 }
