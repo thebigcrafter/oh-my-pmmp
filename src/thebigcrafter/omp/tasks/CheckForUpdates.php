@@ -30,6 +30,7 @@ use function is_array;
 use function is_file;
 use function is_string;
 use function json_decode;
+use function preg_match;
 use function realpath;
 use function rename;
 use function rtrim;
@@ -82,7 +83,7 @@ final class CheckForUpdates extends AsyncTask
             if (!is_array($release)
                 || ($release["name"] ?? null) !== $this->name
                 || !is_string($release["version"] ?? null)
-                || version_compare($release["version"], $this->highestVersion, "<=")
+                || !$this->isNewerPluginVersion($release["version"])
                 || !$this->isCompatibleWithServerApi($release)) {
                 continue;
             }
@@ -219,5 +220,16 @@ final class CheckForUpdates extends AsyncTask
         }
 
         return Utils::isVersionInAnyRange($this->serverApiVersion, $ranges);
+    }
+
+    private function isNewerPluginVersion(string $version) : bool
+    {
+        $versionIsDateBased = preg_match('/\\A[0-9]{4}\\.[0-9]{1,2}\\.[0-9]+\\z/', $version) === 1;
+        $highestVersionIsDateBased = preg_match('/\\A[0-9]{4}\\.[0-9]{1,2}\\.[0-9]+\\z/', $this->highestVersion) === 1;
+        if ($versionIsDateBased !== $highestVersionIsDateBased) {
+            return $highestVersionIsDateBased;
+        }
+
+        return version_compare($version, $this->highestVersion, ">");
     }
 }
