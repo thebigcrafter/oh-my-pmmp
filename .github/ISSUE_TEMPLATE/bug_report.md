@@ -16,6 +16,6 @@ assignees: ''
 2.
 
 ## OS and versions
- - PocketMine: [e.g. 4.0.0]
- - PHP: [e.g. 8.0.0]
+ - PocketMine: [e.g. 5.44.3]
+ - PHP: [e.g. 8.2]
  - Server OS: [e.g. Linux]

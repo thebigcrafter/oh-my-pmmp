@@ -4,14 +4,14 @@
     "type": "project",
     "require": {
         "dktapps/pmforms": "^2.3.0",
-        "php": "^8.2",
+        "php": "~8.2.0",
         "sof3/await-generator": "^3.6",
         "thebigcrafter/commando": "dev-master"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.40",
         "phpstan/phpstan": "^2.4",
-        "pocketmine/pocketmine-mp": "^5.8"
+        "pocketmine/pocketmine-mp": ">=5.0.0 <=5.44.3"
     },
     "license": "GPL-3.0-only",
     "repositories": [
