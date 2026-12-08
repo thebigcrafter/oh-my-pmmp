@@ -17,10 +17,13 @@ use pocketmine\plugin\PluginBase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Filesystem\Path;
 use thebigcrafter\omp\commands\OMPCommand;
+use thebigcrafter\omp\constants\Languages;
 use thebigcrafter\omp\helpers\UpdateChecker;
 use thebigcrafter\omp\pool\InstalledPluginsPool;
 use thebigcrafter\omp\tasks\FetchDataTask;
 use thebigcrafter\omp\trait\SingletonTrait;
+use function in_array;
+use function is_string;
 use function rtrim;
 use function str_ends_with;
 use function str_starts_with;
@@ -34,8 +37,15 @@ class OhMyPMMP extends PluginBase
     public function onLoad() : void
     {
         self::setInstance($this);
-        /** @var string $selectedLanguage */
-        $selectedLanguage = $this->getConfig()->get("language");
+        $config = $this->getConfig();
+        $selectedLanguage = $config->get("language", Languages::DEFAULT_LANGUAGE);
+        if (!is_string($selectedLanguage) || !in_array($selectedLanguage, Languages::AVAILABLE_LANGUAGES, true)) {
+            $this->getLogger()->warning("Unsupported language setting; using en_US.");
+            $selectedLanguage = Languages::DEFAULT_LANGUAGE;
+            $config->set("language", $selectedLanguage);
+            $this->saveConfig();
+        }
+
         Language::loadLanguages($selectedLanguage);
         $this->createFolders();
     }
