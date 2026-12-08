@@ -6,7 +6,7 @@ export default defineConfig({
   title: "Oh My PMMP",
   description: "A powerful plugin manager for PocketMine-MP",
   themeConfig: {
-    logo: "../icon.png",
+    logo: "/icon.png",
     nav: [
       { text: "Home", link: "/" },
     ],
