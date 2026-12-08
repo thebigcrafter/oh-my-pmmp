@@ -46,6 +46,7 @@ class PluginHelper
                 Await::g2c(Filesystem::remove($pluginFolderPath));
             } else {
                 $reject(new Exception("Plugin not found"));
+                return;
             }
             if ($wipeData) {
                 $pluginDataFolder = Path::join(OhMyPMMP::getInstance()->getDataFolder(), "..", $name);
