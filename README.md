@@ -3,8 +3,6 @@
 
 The asynchronous <a href="https://pmmp.io">PocketMine-MP</a> plugin manager
 
-[🇻🇳 README tiếng Việt](README.vi.md)
-
 [![CI](https://github.com/thebigcrafter/oh-my-pmmp/actions/workflows/ci.yml/badge.svg)](https://github.com/thebigcrafter/oh-my-pmmp/actions/workflows/ci.yml)
 [Plugin catalog: archived Poggit releases](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
 [![License](https://img.shields.io/github/license/thebigcrafter/oh-my-pmmp?color=ecebe6&labelColor=bd93f9&logoColor=white)](https://github.com/thebigcrafter/oh-my-pmmp/blob/main/LICENSE)

@@ -10,6 +10,9 @@ permissions:
   oh-my-pmmp.cmds:
     description: Allow players to use all commands of Oh My PMMP
     default: op
+  oh-my-pmmp.help:
+    description: Allow players to list available subcommands
+    default: op
   oh-my-pmmp.version:
     description: Allow players to get plugin version
     default: op
