@@ -31,6 +31,7 @@ use thebigcrafter\omp\commands\subcommands\UpgradeCommand;
 use thebigcrafter\omp\commands\subcommands\VersionCommand;
 use thebigcrafter\omp\forms\PluginBrowserForm;
 use thebigcrafter\omp\Language;
+use thebigcrafter\omp\OhMyPMMP;
 
 class OMPCommand extends BaseCommand
 {
@@ -47,18 +48,19 @@ class OMPCommand extends BaseCommand
             BaseCommand::ERR_NO_ARGUMENTS => TextFormat::RED . Language::translate("commands.errors.no_arguments", [])
         ]);
 
+        $plugin = OhMyPMMP::getInstance();
         $subcommands = [
-            new VersionCommand($this->getOwningPlugin(), "version", Language::translate("commands.version.description", []), ["v", "-v", "--version"]),
-            new RemoveCommand($this->getOwningPlugin(), "remove", Language::translate("commands.remove.description", []), ["r", "-r", "--remove"]),
-            new ListCommand($this->getOwningPlugin(), "list", Language::translate("commands.list.description", []), ["l", "-l", "--list"]),
-            new InstalledCommand($this->getOwningPlugin(), "installed", Language::translate("commands.installed.description", []), ["il"]),
-            new ShowCommand($this->getOwningPlugin(), "show", Language::translate("commands.show.description", []), ["s", "-s", "--show"]),
-            new InstallCommand($this->getOwningPlugin(), "install", Language::translate("commands.install.description", []), ["i", "-i", "--install"]),
-            new ExtractCommand($this->getOwningPlugin(), "extract", Language::translate("commands.extract.description", []), ["e", "-e", "--extract"]),
-            new UpdateCommand($this->getOwningPlugin(), "update", Language::translate("commands.update.description", []), ["ud", "-ud", "--update"]),
-            new EnableCommand($this->getOwningPlugin(), "enable", Language::translate("commands.enable.description", [])),
-            new DisableCommand($this->getOwningPlugin(), "disable", Language::translate("commands.disable.description", [])),
-            new UpgradeCommand($this->getOwningPlugin(), "upgrade", Language::translate("commands.upgrade.description", []), ["u", "-u", "--upgrade"])
+            new VersionCommand($plugin, "version", Language::translate("commands.version.description", []), ["v", "-v", "--version"]),
+            new RemoveCommand($plugin, "remove", Language::translate("commands.remove.description", []), ["r", "-r", "--remove"]),
+            new ListCommand($plugin, "list", Language::translate("commands.list.description", []), ["l", "-l", "--list"]),
+            new InstalledCommand($plugin, "installed", Language::translate("commands.installed.description", []), ["il"]),
+            new ShowCommand($plugin, "show", Language::translate("commands.show.description", []), ["s", "-s", "--show"]),
+            new InstallCommand($plugin, "install", Language::translate("commands.install.description", []), ["i", "-i", "--install"]),
+            new ExtractCommand($plugin, "extract", Language::translate("commands.extract.description", []), ["e", "-e", "--extract"]),
+            new UpdateCommand($plugin, "update", Language::translate("commands.update.description", []), ["ud", "-ud", "--update"]),
+            new EnableCommand($plugin, "enable", Language::translate("commands.enable.description", [])),
+            new DisableCommand($plugin, "disable", Language::translate("commands.disable.description", [])),
+            new UpgradeCommand($plugin, "upgrade", Language::translate("commands.upgrade.description", []), ["u", "-u", "--upgrade"])
         ];
 
         foreach ($subcommands as $subcommand) {
