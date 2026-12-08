@@ -47,9 +47,11 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP 🐘
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: pmmp/setup-php-action@3c38c259834f945351a662392836d90eb08abff0 # 3.2.0
         with:
           php-version: 8.2
+          install-path: "./bin"
+          pm-version-major: "5"
 
       - uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
         with:
