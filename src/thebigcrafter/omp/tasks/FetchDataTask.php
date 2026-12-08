@@ -28,6 +28,7 @@ use thebigcrafter\omp\types\PluginVersion;
 use thebigcrafter\omp\utils\Utils;
 use function count;
 use function is_array;
+use function is_int;
 use function is_numeric;
 use function is_string;
 use function json_decode;
@@ -57,7 +58,12 @@ class FetchDataTask extends AsyncTask
     public function onCompletion() : void
     {
         $data = $this->getResult();
-        if (!is_array($data) || !is_array($data["releases"] ?? null) || !is_array($data["downloads"] ?? null)) {
+        if (!is_array($data) || !is_array($data["releases"] ?? null)) {
+            OhMyPMMP::getInstance()->getLogger()->warning(Language::translate("messages.pool.fetch_failed", []));
+            return;
+        }
+        $downloads = PoggitArchive::normalizeDownloads($data["downloads"] ?? null);
+        if ($downloads === null) {
             OhMyPMMP::getInstance()->getLogger()->warning(Language::translate("messages.pool.fetch_failed", []));
             return;
         }
@@ -87,7 +93,7 @@ class FetchDataTask extends AsyncTask
                 continue;
             }
 
-            $artifact = PoggitArchive::getVerifiedArtifact($pl, $data["downloads"]);
+            $artifact = PoggitArchive::getVerifiedArtifact($pl, $downloads);
             if ($artifact === null) {
                 continue;
             }
@@ -112,10 +118,15 @@ class FetchDataTask extends AsyncTask
                     continue;
                 }
 
+                $dependencyReleaseId = $dependency["depRelId"] ?? null;
+                if (!is_string($dependencyReleaseId) && !is_int($dependencyReleaseId)) {
+                    $dependencyReleaseId = "";
+                }
+
                 $dependencies[] = new Dependency(
                     $dependency["name"],
                     $dependency["version"],
-                    strval($dependency["depRelId"] ?? ""),
+                    strval($dependencyReleaseId),
                     (bool) ($dependency["isHard"] ?? false)
                 );
             }

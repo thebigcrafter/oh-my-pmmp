@@ -33,6 +33,27 @@ final class PoggitArchive
     public const ARTIFACT_REPOSITORY = "poggit-archive/artifacts";
 
     /**
+     * @return array<int|string, mixed>|null
+     */
+    public static function normalizeDownloads(mixed $downloads) : ?array
+    {
+        if (!is_array($downloads)) {
+            return null;
+        }
+
+        $normalized = [];
+        foreach ($downloads as $releaseId => $artifact) {
+            if (!is_array($artifact)) {
+                continue;
+            }
+
+            $normalized[$releaseId] = $artifact;
+        }
+
+        return $normalized;
+    }
+
+    /**
      * @param array<string, mixed> $release
      */
     public static function getReleasePageUrl(array $release) : string
@@ -54,8 +75,8 @@ final class PoggitArchive
     }
 
     /**
-     * @param array<string, mixed> $release
-     * @param array<string, mixed> $downloads
+     * @param array<string, mixed>     $release
+     * @param array<int|string, mixed> $downloads
      * @return array{url: string, sha256: string}|null
      */
     public static function getVerifiedArtifact(array $release, array $downloads) : ?array

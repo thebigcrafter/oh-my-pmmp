@@ -69,7 +69,11 @@ final class CheckForUpdates extends AsyncTask
 
         $releases = json_decode($res->getBody(), true);
         $downloads = json_decode($downloadsRes->getBody(), true);
-        if (!is_array($releases) || !is_array($downloads)) {
+        if (!is_array($releases)) {
+            return;
+        }
+        $downloads = PoggitArchive::normalizeDownloads($downloads);
+        if ($downloads === null) {
             return;
         }
 
