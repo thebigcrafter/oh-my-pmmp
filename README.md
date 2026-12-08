@@ -4,7 +4,8 @@
 The asynchronous <a href="https://pmmp.io">PocketMine-MP</a> plugin manager
 
 [![CI](https://github.com/thebigcrafter/oh-my-pmmp/actions/workflows/ci.yml/badge.svg)](https://github.com/thebigcrafter/oh-my-pmmp/actions/workflows/ci.yml)
-[Plugin catalog: archived Poggit releases](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
+[![State](https://poggit-archive.github.io/badges/10383-oh-my-pmmp/state.svg)](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
+[![Total downloads](https://poggit-archive.github.io/badges/10383-oh-my-pmmp/downloads-total.svg)](https://poggit-archive.github.io/plugins/10383-oh-my-pmmp/)
 [![License](https://img.shields.io/github/license/thebigcrafter/oh-my-pmmp?color=ecebe6&labelColor=bd93f9&logoColor=white)](https://github.com/thebigcrafter/oh-my-pmmp/blob/main/LICENSE)
 [![Discord](https://img.shields.io/discord/1087729577004122112?label=&color=ecebe6&labelColor=bd93f9&logo=discord&logoColor=white)](https://discord.gg/PykBfE2TZ9)
 
