@@ -19,16 +19,38 @@ use pocketmine\utils\InternetRequestResult;
 use thebigcrafter\omp\constants\PoggitArchive;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
-use function json_decode;
+use function basename;
+use function dirname;
+use function file_put_contents;
+use function hash;
+use function hash_equals;
 use function is_array;
+use function is_file;
 use function is_string;
+use function json_decode;
+use function rename;
+use function realpath;
+use function rtrim;
+use function strlen;
+use function str_ends_with;
+use function str_starts_with;
+use function strtolower;
+use function tempnam;
+use function unlink;
 use function version_compare;
+use const DIRECTORY_SEPARATOR;
+use const LOCK_EX;
 
 final class CheckForUpdates extends AsyncTask
 {
     private string $highestVersion;
     private string $releaseUrl;
-    public function __construct(private readonly string $name, private readonly string $currentVersion)
+    public function __construct(
+        private readonly string $name,
+        private readonly string $currentVersion,
+        private readonly bool $autoUpdate = false,
+        private readonly ?string $pluginFilePath = null
+    )
     {
         $this->highestVersion = $currentVersion;
         $this->releaseUrl = "";
@@ -48,6 +70,7 @@ final class CheckForUpdates extends AsyncTask
             return;
         }
 
+        $latestArtifact = null;
         foreach ($releases as $release) {
             if (!is_array($release)
                 || ($release["name"] ?? null) !== $this->name
@@ -56,16 +79,30 @@ final class CheckForUpdates extends AsyncTask
                 continue;
             }
 
-            if (PoggitArchive::getVerifiedArtifact($release, $downloads) === null) {
+            $artifact = PoggitArchive::getVerifiedArtifact($release, $downloads);
+            if ($artifact === null) {
                 continue;
             }
 
             $this->highestVersion = $release["version"];
             $this->releaseUrl = PoggitArchive::getReleasePageUrl($release);
+            $latestArtifact = $artifact;
         }
 
         if ($this->highestVersion !== $this->currentVersion) {
-            $this->setResult(["version" => $this->highestVersion, "url" => $this->releaseUrl]);
+            $result = ["version" => $this->highestVersion, "url" => $this->releaseUrl];
+            if ($this->autoUpdate && $this->pluginFilePath !== null && $latestArtifact !== null) {
+                $artifactResponse = Internet::getURL($latestArtifact["url"]);
+                if ($artifactResponse instanceof InternetRequestResult) {
+                    $artifactContent = $artifactResponse->getBody();
+                    if (hash_equals($latestArtifact["sha256"], hash("sha256", $artifactContent))) {
+                        $result["artifact"] = $artifactContent;
+                        $result["sha256"] = $latestArtifact["sha256"];
+                    }
+                }
+            }
+
+            $this->setResult($result);
         }
     }
 
@@ -76,11 +113,76 @@ final class CheckForUpdates extends AsyncTask
             return;
         }
 
+        if ($this->autoUpdate && $this->replacePluginArchive($result)) {
+            OhMyPMMP::getInstance()->getLogger()->debug("Automatically updated Oh My PMMP to v" . $result["version"] . "; restart the server to load it.");
+            return;
+        }
+
         OhMyPMMP::getInstance()->getLogger()->notice(
             Language::translate(
                 "messages.new_update",
                 ["name" => $this->name, "version" => $result["version"], "download_url" => $result["url"]]
             )
         );
+    }
+
+    /**
+     * @param array<string, mixed> $result
+     */
+    private function replacePluginArchive(array $result) : bool
+    {
+        $artifact = $result["artifact"] ?? null;
+        $sha256 = $result["sha256"] ?? null;
+        if (!is_string($artifact)
+            || !is_string($sha256)
+            || $this->pluginFilePath === null
+            || !is_file($this->pluginFilePath)
+            || !str_ends_with(strtolower($this->pluginFilePath), ".phar")
+            || !hash_equals($sha256, hash("sha256", $artifact))) {
+            return false;
+        }
+
+        $pluginDirectory = realpath(OhMyPMMP::getInstance()->getServer()->getPluginPath());
+        $pluginFilePath = realpath($this->pluginFilePath);
+        if ($pluginDirectory === false
+            || $pluginFilePath === false
+            || !str_starts_with($pluginFilePath, rtrim($pluginDirectory, "/\\") . DIRECTORY_SEPARATOR)) {
+            return false;
+        }
+
+        $temporaryFilePath = @tempnam(dirname($pluginFilePath), basename($pluginFilePath) . ".update-");
+        if ($temporaryFilePath === false) {
+            return false;
+        }
+
+        if (@file_put_contents($temporaryFilePath, $artifact, LOCK_EX) !== strlen($artifact)) {
+            @unlink($temporaryFilePath);
+            return false;
+        }
+
+        if (@rename($temporaryFilePath, $pluginFilePath)) {
+            return true;
+        }
+
+        $backupFilePath = @tempnam(dirname($pluginFilePath), basename($pluginFilePath) . ".backup-");
+        if ($backupFilePath === false) {
+            @unlink($temporaryFilePath);
+            return false;
+        }
+
+        @unlink($backupFilePath);
+        if (!@rename($pluginFilePath, $backupFilePath)) {
+            @unlink($temporaryFilePath);
+            return false;
+        }
+
+        if (!@rename($temporaryFilePath, $pluginFilePath)) {
+            @rename($backupFilePath, $pluginFilePath);
+            @unlink($temporaryFilePath);
+            return false;
+        }
+
+        @unlink($backupFilePath);
+        return true;
     }
 }

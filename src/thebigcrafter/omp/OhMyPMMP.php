@@ -20,6 +20,11 @@ use thebigcrafter\omp\commands\OMPCommand;
 use thebigcrafter\omp\helpers\UpdateChecker;
 use thebigcrafter\omp\tasks\FetchDataTask;
 use thebigcrafter\omp\trait\SingletonTrait;
+use function rtrim;
+use function str_ends_with;
+use function str_starts_with;
+use function strtolower;
+use function substr;
 
 class OhMyPMMP extends PluginBase
 {
@@ -35,11 +40,25 @@ class OhMyPMMP extends PluginBase
 
     public function onEnable() : void
     {
+        $this->saveDefaultConfig();
         UpdateChecker::init($this);
         $this->fetchData();
-        $this->saveDefaultConfig();
 
         $this->getServer()->getCommandMap()->register("OhMyPMMP", new OMPCommand($this, "ohmypmmp", "Oh My PMMP", ["omp", "oh-my-pmmp"]));
+    }
+
+    /**
+     * Returns the installed PHAR path, or null if this plugin was loaded from a source directory.
+     */
+    public function getInstalledPharPath() : ?string
+    {
+        $file = $this->getFile();
+        if (!str_starts_with($file, "phar://")) {
+            return null;
+        }
+
+        $path = rtrim(substr($file, strlen("phar://")), "/\\");
+        return str_ends_with(strtolower($path), ".phar") ? $path : null;
     }
 
     /**

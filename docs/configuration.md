@@ -3,6 +3,12 @@ title: Docs with VitePress
 editLink: true
 ---
 
+## Automatic updates
+Automatically download a newer Oh My PMMP release from the Poggit Archive when one is available. This setting only updates Oh My PMMP when it is installed as a `.phar`; source-directory installs keep the manual update notice. The update takes effect after the next server restart. Automatic updates are disabled by default.
+```yaml
+autoUpdate: false
+```
+
 ## Language
 Change oh-my-pmmp's language. For available languages, check [here](https://github.com/thebigcrafter/oh-my-pmmp/tree/main/resources/lang).
 ```yaml

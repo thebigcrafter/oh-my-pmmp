@@ -1,4 +1,6 @@
 language: en_US
 
+autoUpdate: false # Automatically download and install newer Oh My PMMP releases
+
 pluginsPerPage: 10
 skipIncompatiblePlugins: true # It will skip caching outdated API plugins if it is set to true

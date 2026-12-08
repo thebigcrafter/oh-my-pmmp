@@ -13,15 +13,20 @@ declare(strict_types=1);
 
 namespace thebigcrafter\omp\helpers;
 
-use pocketmine\plugin\Plugin;
 use thebigcrafter\omp\OhMyPMMP;
 use thebigcrafter\omp\tasks\CheckForUpdates;
 
 class UpdateChecker
 {
     /** Init a update checker */
-    public static function init(Plugin $plugin) : void
+    public static function init(OhMyPMMP $plugin) : void
     {
-        OhMyPMMP::getInstance()->getServer()->getAsyncPool()->submitTask(new CheckForUpdates($plugin->getDescription()->getName(), $plugin->getDescription()->getVersion()));
+        $autoUpdate = $plugin->getConfig()->get("autoUpdate", false) === true;
+        $plugin->getServer()->getAsyncPool()->submitTask(new CheckForUpdates(
+            $plugin->getDescription()->getName(),
+            $plugin->getDescription()->getVersion(),
+            $autoUpdate,
+            $autoUpdate ? $plugin->getInstalledPharPath() : null
+        ));
     }
 }
