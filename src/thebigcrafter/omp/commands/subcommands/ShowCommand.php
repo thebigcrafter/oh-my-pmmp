@@ -54,7 +54,7 @@ class ShowCommand extends BaseSubCommand
         $pluginVersion = $plugin->getVersion($version);
 
         if (is_null($pluginVersion["plugin"])) {
-            $sender->sendMessage(Language::translate("commands.show.failed_2", ["version" => $version]));
+            $sender->sendMessage(Language::translate("commands.show.failed_2", ["version" => $version ?? "latest"]));
             return;
         }
 
