@@ -58,7 +58,7 @@ class FetchDataTask extends AsyncTask
     {
         $data = $this->getResult();
         if (!is_array($data) || !is_array($data["releases"] ?? null) || !is_array($data["downloads"] ?? null)) {
-            OhMyPMMP::getInstance()->getLogger()->warning("Could not load the Poggit Archive catalog; keeping the current catalog data.");
+            OhMyPMMP::getInstance()->getLogger()->warning(Language::translate("messages.pool.fetch_failed", []));
             return;
         }
 

@@ -1,23 +1,36 @@
 {
     "messages.pool.fetching": "Fetching the Poggit Archive catalog...",
     "messages.pool.fetched": "Loaded {{amount}} downloadable plugins from Poggit Archive",
+    "messages.pool.fetch_failed": "Could not load the Poggit Archive catalog; keeping the current catalog data.",
     "messages.operation.failed": "Operation failed: {{reason}}",
-    "messages.new_update": "{{name}} v{{version}} is available in the archive: {{download_url}}",
+    "messages.new_update": "{{name}} v{{version}} is available in Poggit Archive: {{download_url}}",
+    "messages.auto_update.completed": "Automatically updated Oh My PMMP to v{{version}}; restart the server to load it.",
+
+    "commands.usage": "Usage: {{usage}}",
+    "commands.errors.invalid_argument": "Invalid value '{{value}}' for argument #{{position}}",
+    "commands.errors.too_many_arguments": "Too many arguments given",
+    "commands.errors.insufficient_arguments": "Insufficient number of arguments given",
+    "commands.errors.no_arguments": "No arguments are required for this command",
 
     "commands.version.message_1": "OMP v{{version}}",
     "commands.version.message_2": "PHP v{{phpVersion}} {{arch}}",
+    "commands.version.description": "Print Oh My PMMP and PHP versions.",
 
+    "commands.remove.description": "Remove a plugin.",
     "commands.remove.successfully": "{{name}} was removed successfully, please restart the server to apply changes",
     "commands.remove.failed": "{{name}} not found",
 
+    "commands.list.description": "List plugins available in the archive.",
     "commands.list.form.name": "Name: {{name}}",
     "commands.list.form.license": "License: {{license}}",
     "commands.list.form.versions": "Versions: {{versions}}",
 
+    "commands.installed.description": "List installed plugins and available upgrades.",
     "commands.installed.empty": "No installed plugins were found.",
     "commands.installed.entry": "{{name}} v{{installedVersion}}",
     "commands.installed.update": "  Update available: v{{availableVersion}}. Use /omp upgrade {{name}}.",
 
+    "commands.show.description": "Get details about a plugin.",
     "commands.show.failed_1": "{{name}} not found",
     "commands.show.failed_2": "{{version}} not found",
     "commands.show.form.name": "Name: {{name}}",
@@ -35,23 +48,28 @@
     "commands.show.form.dep_1": "[OPTIONAL] {{name}} v{{version}}",
     "commands.show.form.dep_2": "[REQUIRED] {{name}} v{{version}}",
 
+    "commands.install.description": "Install a plugin.",
     "commands.install.failed_1": "{{name}} not found",
     "commands.install.failed_2": "{{version}} not found",
     "commands.install.incompatible": "{{name}} supports API {{pluginApi}}; this server uses {{serverApi}}",
     "commands.install.successfully": "Installed {{name}} v{{version}} successfully",
 
+    "commands.extract.description": "Extract a plugin from its Phar archive.",
     "commands.extract.failed": "{{name}} not found",
     "commands.extract.successfully": "Extracted {{name}} successfully",
 
+    "commands.enable.description": "Enable a disabled plugin.",
     "commands.enable.failed": "{{name}} not found",
     "commands.enable.successfully": "Enabled {{name}} successfully",
 
+    "commands.disable.description": "Disable a plugin.",
     "commands.disable.failed": "{{name}} not found",
     "commands.disable.successfully": "Disabled {{name}} successfully",
 
+    "commands.upgrade.description": "Upgrade a plugin to the latest compatible version.",
     "commands.upgrade.failed": "{{name}} not found",
-    "commands.upgrade.successfully": "Upgraded {{name}} successfully",
 
+    "commands.update.description": "Refresh cached Poggit Archive data.",
     "forms.groups.title": "Browse plugins",
     "forms.groups.content": "Choose a group",
     "forms.plugins.title": "Plugins in {{group}}",

@@ -114,7 +114,10 @@ final class CheckForUpdates extends AsyncTask
         }
 
         if ($this->autoUpdate && $this->replacePluginArchive($result)) {
-            OhMyPMMP::getInstance()->getLogger()->debug("Automatically updated Oh My PMMP to v" . $result["version"] . "; restart the server to load it.");
+            OhMyPMMP::getInstance()->getLogger()->debug(Language::translate(
+                "messages.auto_update.completed",
+                ["version" => $result["version"]]
+            ));
             return;
         }
 

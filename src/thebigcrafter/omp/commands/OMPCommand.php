@@ -15,7 +15,9 @@ namespace thebigcrafter\omp\commands;
 
 use CortexPE\Commando\BaseCommand;
 use pocketmine\command\CommandSender;
+use pocketmine\lang\Translatable;
 use pocketmine\player\Player;
+use pocketmine\utils\TextFormat;
 use thebigcrafter\omp\commands\subcommands\DisableCommand;
 use thebigcrafter\omp\commands\subcommands\EnableCommand;
 use thebigcrafter\omp\commands\subcommands\ExtractCommand;
@@ -28,25 +30,35 @@ use thebigcrafter\omp\commands\subcommands\UpdateCommand;
 use thebigcrafter\omp\commands\subcommands\UpgradeCommand;
 use thebigcrafter\omp\commands\subcommands\VersionCommand;
 use thebigcrafter\omp\forms\PluginBrowserForm;
+use thebigcrafter\omp\Language;
 
 class OMPCommand extends BaseCommand
 {
     protected function prepare() : void
     {
         $this->setPermission("oh-my-pmmp.cmds");
+        $this->setErrorFormats([
+            BaseCommand::ERR_INVALID_ARG_VALUE => TextFormat::RED . Language::translate("commands.errors.invalid_argument", [
+                "value" => "{value}",
+                "position" => "{position}"
+            ]),
+            BaseCommand::ERR_TOO_MANY_ARGUMENTS => TextFormat::RED . Language::translate("commands.errors.too_many_arguments", []),
+            BaseCommand::ERR_INSUFFICIENT_ARGUMENTS => TextFormat::RED . Language::translate("commands.errors.insufficient_arguments", []),
+            BaseCommand::ERR_NO_ARGUMENTS => TextFormat::RED . Language::translate("commands.errors.no_arguments", [])
+        ]);
 
         $subcommands = [
-            new VersionCommand($this->getOwningPlugin(), "version", "Print oh-my-pmmp and PHP version", ["v", "-v", "--version"]),
-            new RemoveCommand($this->getOwningPlugin(), "remove", "Remove a plugin", ["r", "-r", "--remove"]),
-            new ListCommand($this->getOwningPlugin(), "list", "List available plugins", ["l", "-l", "--list"]),
-            new InstalledCommand($this->getOwningPlugin(), "installed", "List installed plugins and available upgrades", ["il"]),
-            new ShowCommand($this->getOwningPlugin(), "show", "Get details about a plugin", ["s", "-s", "--show"]),
-            new InstallCommand($this->getOwningPlugin(), "install", "Install a plugin", ["i", "-i", "--install"]),
-            new ExtractCommand($this->getOwningPlugin(), "extract", "Extract a plugin", ["e", "-e", "--extract"]),
-            new UpdateCommand($this->getOwningPlugin(), "update", "Update fetched data", ["ud", "-ud", "--update"]),
-            new EnableCommand($this->getOwningPlugin(), "enable", "Enable plugin"),
-            new DisableCommand($this->getOwningPlugin(), "disable", "Disable plugin"),
-            new UpgradeCommand($this->getOwningPlugin(), "upgrade", "Upgrade plugin", ["u", "-u", "--upgrade"])
+            new VersionCommand($this->getOwningPlugin(), "version", Language::translate("commands.version.description", []), ["v", "-v", "--version"]),
+            new RemoveCommand($this->getOwningPlugin(), "remove", Language::translate("commands.remove.description", []), ["r", "-r", "--remove"]),
+            new ListCommand($this->getOwningPlugin(), "list", Language::translate("commands.list.description", []), ["l", "-l", "--list"]),
+            new InstalledCommand($this->getOwningPlugin(), "installed", Language::translate("commands.installed.description", []), ["il"]),
+            new ShowCommand($this->getOwningPlugin(), "show", Language::translate("commands.show.description", []), ["s", "-s", "--show"]),
+            new InstallCommand($this->getOwningPlugin(), "install", Language::translate("commands.install.description", []), ["i", "-i", "--install"]),
+            new ExtractCommand($this->getOwningPlugin(), "extract", Language::translate("commands.extract.description", []), ["e", "-e", "--extract"]),
+            new UpdateCommand($this->getOwningPlugin(), "update", Language::translate("commands.update.description", []), ["ud", "-ud", "--update"]),
+            new EnableCommand($this->getOwningPlugin(), "enable", Language::translate("commands.enable.description", [])),
+            new DisableCommand($this->getOwningPlugin(), "disable", Language::translate("commands.disable.description", [])),
+            new UpgradeCommand($this->getOwningPlugin(), "upgrade", Language::translate("commands.upgrade.description", []), ["u", "-u", "--upgrade"])
         ];
 
         foreach ($subcommands as $subcommand) {
@@ -65,5 +77,15 @@ class OMPCommand extends BaseCommand
         }
 
         $this->sendUsage();
+    }
+
+    protected function sendUsage() : void
+    {
+        $usage = $this->getUsage();
+        if ($usage instanceof Translatable) {
+            $usage = $this->currentSender->getServer()->getLanguage()->translateString($usage);
+        }
+
+        $this->currentSender->sendMessage(Language::translate("commands.usage", ["usage" => $usage]));
     }
 }

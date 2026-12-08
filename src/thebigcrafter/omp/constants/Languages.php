@@ -14,5 +14,5 @@ declare(strict_types=1);
 namespace thebigcrafter\omp\constants;
 
 final class Languages {
-    public const AVAILABLE_LANGUAGES = ["en_US"];
+    public const AVAILABLE_LANGUAGES = ["en_US", "vi_VN"];
 }

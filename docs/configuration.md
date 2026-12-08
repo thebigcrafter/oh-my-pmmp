@@ -1,5 +1,5 @@
 ---
-title: Docs with VitePress
+title: Configuration
 editLink: true
 ---
 
@@ -10,7 +10,7 @@ autoUpdate: false
 ```
 
 ## Language
-Change oh-my-pmmp's language. For available languages, check [here](https://github.com/thebigcrafter/oh-my-pmmp/tree/main/resources/lang).
+Set `language` to `en_US` for English or `vi_VN` for Vietnamese. See the [language files](https://github.com/thebigcrafter/oh-my-pmmp/tree/main/resources/lang) for the available translations. Restart the server after changing this setting.
 ```yaml
 language: en_US
 ```
@@ -22,7 +22,7 @@ pluginsPerPage: 10
 ```
 
 ## Skip incompatible plugins
-Outdated plugins will not be stored in the cache memory (a.k.a. RAM). This can save your server memory.
+Plugins with API versions incompatible with this server will not be cached. This can save server memory.
 ```yaml
-skipIncompatiblePlugins: true # It will skip caching outdated API plugins if it is set to true
+skipIncompatiblePlugins: true # Skip caching plugins with incompatible API versions
 ```

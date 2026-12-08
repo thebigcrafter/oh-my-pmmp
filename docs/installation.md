@@ -6,7 +6,7 @@ editLink: true
 # Installation
 
 ## Prerequisites
-- [PHP binary](https://github.com/pmmp/PHP-Binaries/releases) for PocketMine-MP 8.1+
+- [PHP binary](https://github.com/pmmp/PHP-Binaries/releases) for PocketMine-MP 8.2+
 - [PocketMine-MP](https://github.com/pmmp/PocketMine-MP/releases) v5.0.0 or higher.
 
 ## Basic installation
