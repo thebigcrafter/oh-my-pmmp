@@ -4,8 +4,8 @@ layout: home
 
 hero:
   name: "Oh My PMMP"
-  text: "Next Generation Plugin Manager"
-  tagline: A powerful plugin manager for PocketMine-MP
+  text: "Plugin Manager"
+  tagline: Final release 3.0.0 — end of life. Supports PHP 8.2 and PocketMine-MP 5.0.0–5.44.3.
   image:
       src: /icon_transparent.png
       alt: Oh My PMMP

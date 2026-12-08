@@ -4,7 +4,7 @@ import { defineConfig } from "vitepress";
 export default defineConfig({
   base: "/oh-my-pmmp/",
   title: "Oh My PMMP",
-  description: "A powerful plugin manager for PocketMine-MP",
+  description: "Oh My PMMP 3.0.0 is the final release of this PocketMine-MP plugin manager.",
   themeConfig: {
     logo: "/icon.png",
     nav: [
