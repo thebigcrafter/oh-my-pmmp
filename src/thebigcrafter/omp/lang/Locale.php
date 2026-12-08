@@ -17,6 +17,8 @@ use Exception;
 use function array_key_exists;
 use function file_exists;
 use function file_get_contents;
+use function is_array;
+use function is_string;
 use function json_decode;
 use function str_replace;
 
@@ -56,8 +58,25 @@ final class Locale
             throw new Exception("Translation file not found.");
         }
 
-        /** @var array<string, string> $translations */
-        $translations = json_decode(file_get_contents($path) ?: "", true);
+        self::setLanguageFromJSONContents($name, file_get_contents($path) ?: "");
+    }
+
+    /**
+     * @throws Exception
+     */
+    public static function setLanguageFromJSONContents(string $name, string $json) : void
+    {
+        $translations = json_decode($json, true);
+        if (!is_array($translations)) {
+            throw new Exception("Translation file contains invalid JSON");
+        }
+
+        foreach ($translations as $key => $translation) {
+            if (!is_string($key) || !is_string($translation)) {
+                throw new Exception("Translation file contains an invalid entry");
+            }
+        }
+
         self::$languages[$name] = $translations;
     }
 

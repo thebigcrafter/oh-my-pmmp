@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace thebigcrafter\omp;
 
+use Exception;
 use Symfony\Component\Filesystem\Filesystem;
 use thebigcrafter\omp\constants\Languages;
 use thebigcrafter\omp\lang\Locale;
@@ -39,7 +40,27 @@ class Language
     public static function loadLanguages(string $selectedLanguage) : void
     {
         self::saveAndLoadLanguageFiles();
-        Locale::setLanguageFromJSON($selectedLanguage, OhMyPMMP::getInstance()->getDataFolder() . "lang/$selectedLanguage.json");
+        $plugin = OhMyPMMP::getInstance();
+        try {
+            Locale::setLanguageFromJSON($selectedLanguage, $plugin->getDataFolder() . "lang/$selectedLanguage.json");
+        } catch (Exception $e) {
+            $plugin->getLogger()->warning("Could not load the configured translation; falling back to bundled English.");
+            $plugin->getConfig()->set("language", Languages::DEFAULT_LANGUAGE);
+            $plugin->saveConfig();
+
+            $resource = $plugin->getResource("lang/" . Languages::DEFAULT_LANGUAGE . ".json");
+            if (!is_resource($resource)) {
+                throw $e;
+            }
+
+            $json = stream_get_contents($resource);
+            fclose($resource);
+            if ($json === false) {
+                throw $e;
+            }
+
+            Locale::setLanguageFromJSONContents(Languages::DEFAULT_LANGUAGE, $json);
+        }
     }
 
     /**
