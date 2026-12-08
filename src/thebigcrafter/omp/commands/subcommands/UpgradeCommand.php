@@ -16,12 +16,11 @@ namespace thebigcrafter\omp\commands\subcommands;
 use CortexPE\Commando\args\RawStringArgument;
 use CortexPE\Commando\BaseSubCommand;
 use CortexPE\Commando\exception\ArgumentOrderException;
-use Exception;
-use Generator;
 use pocketmine\command\CommandSender;
-use SOFe\AwaitGenerator\Await;
 use thebigcrafter\omp\helpers\PluginHelper;
 use thebigcrafter\omp\Language;
+use thebigcrafter\omp\types\PluginType;
+use thebigcrafter\omp\utils\Utils;
 
 class UpgradeCommand extends BaseSubCommand
 {
@@ -41,16 +40,12 @@ class UpgradeCommand extends BaseSubCommand
     public function onRun(CommandSender $sender, string $aliasUsed, array $args) : void
     {
         $name = $args["name"];
+        if (!Utils::isValidPluginName($name)
+            || (!PluginHelper::exists($name, PluginType::FILE_TYPE) && !PluginHelper::exists($name, PluginType::FOLDER_TYPE))) {
+            $sender->sendMessage(Language::translate("commands.upgrade.failed", ["name" => $name]));
+            return;
+        }
 
-        Await::f2c(function () use ($name, $sender) : Generator {
-            try {
-                yield from PluginHelper::remove($name, false);
-            } catch (Exception $e) {
-                $sender->sendMessage(Language::translate("commands.upgrade.failed", ["name" => $name]));
-                return;
-            }
-
-            InstallCommand::installPlugin($sender, $name);
-        });
+        InstallCommand::installPlugin($sender, $name, upgrade: true);
     }
 }

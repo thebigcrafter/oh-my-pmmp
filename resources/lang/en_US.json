@@ -68,6 +68,7 @@
 
     "commands.upgrade.description": "Upgrade a plugin to the latest compatible version.",
     "commands.upgrade.failed": "{{name}} not found",
+    "commands.upgrade.successfully": "Upgraded {{name}} to v{{version}} successfully",
 
     "commands.update.description": "Refresh cached Poggit Archive data.",
     "forms.groups.title": "Browse plugins",

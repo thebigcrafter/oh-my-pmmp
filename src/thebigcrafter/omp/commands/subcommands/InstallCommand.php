@@ -47,7 +47,7 @@ class InstallCommand extends BaseSubCommand
     /**
      * Run the install flow shared by the command and the in-game browser.
      */
-    public static function installPlugin(CommandSender $sender, string $name, ?string $version = null) : void
+    public static function installPlugin(CommandSender $sender, string $name, ?string $version = null, bool $upgrade = false) : void
     {
         if (!Utils::isValidPluginName($name)) {
             $sender->sendMessage(Language::translate("commands.install.failed_1", ["name" => $name]));
@@ -57,7 +57,7 @@ class InstallCommand extends BaseSubCommand
         $plugin = PoggitPluginsPool::getItem($name);
 
         if (!PoggitHelper::pluginExist($name)) {
-            $sender->sendMessage(Language::translate("commands.install.failed_1", ["name" => $name]));
+            $sender->sendMessage(Language::translate($upgrade ? "commands.upgrade.failed" : "commands.install.failed_1", ["name" => $name]));
             return;
         }
 
@@ -80,7 +80,7 @@ class InstallCommand extends BaseSubCommand
             return;
         }
 
-        Await::f2c(function () use ($latestVersion, $name, $sender, $info) : Generator {
+        Await::f2c(function () use ($latestVersion, $name, $sender, $info, $upgrade) : Generator {
             try {
                 $res = yield from Internet::fetch($info->getArtifactUrl());
                 if (!hash_equals($info->getSha256(), hash("sha256", $res))) {
@@ -90,7 +90,10 @@ class InstallCommand extends BaseSubCommand
                 $pharPath = Path::join(OhMyPMMP::getInstance()->getServer()->getDataPath(), "plugins", "$name.phar");
                 yield from PharHelper::create($pharPath, $res);
                 InstalledPluginsPool::refresh();
-                $sender->sendMessage(Language::translate("commands.install.successfully", ["name" => $name, "version" => $latestVersion]));
+                $sender->sendMessage(Language::translate(
+                    $upgrade ? "commands.upgrade.successfully" : "commands.install.successfully",
+                    ["name" => $name, "version" => $latestVersion]
+                ));
             } catch (Exception $e) {
                 $sender->sendMessage(Language::translate("messages.operation.failed", ["reason" => $e->getMessage()]));
             }

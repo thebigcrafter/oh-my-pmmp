@@ -68,6 +68,7 @@
 
     "commands.upgrade.description": "Nâng cấp plugin lên phiên bản mới nhất tương thích.",
     "commands.upgrade.failed": "Không tìm thấy {{name}}",
+    "commands.upgrade.successfully": "Đã nâng cấp {{name}} lên phiên bản v{{version}} thành công",
 
     "commands.update.description": "Làm mới dữ liệu Poggit Archive trong bộ nhớ đệm.",
     "forms.groups.title": "Duyệt plugin",

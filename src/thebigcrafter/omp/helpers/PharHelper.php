@@ -18,8 +18,10 @@ use Exception;
 use Generator;
 use Phar;
 use SOFe\AwaitGenerator\Await;
+use Symfony\Component\Filesystem\Exception\IOException;
+use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
 use Throwable;
-use function file_put_contents;
+use function strlen;
 
 class PharHelper
 {
@@ -30,14 +32,14 @@ class PharHelper
     public static function create(string $path, string $content) : Generator
     {
         return yield from Await::promise(function (Closure $resolve, Closure $reject) use ($path, $content) {
-            $exec = file_put_contents($path, $content);
-
-            if ($exec === false) {
-                $reject(new Exception("Cannot create Phar file"));
+            try {
+                (new SymfonyFilesystem())->dumpFile($path, $content);
+            } catch (IOException $e) {
+                $reject($e);
                 return;
             }
 
-            $resolve($exec);
+            $resolve(strlen($content));
         });
     }
 
