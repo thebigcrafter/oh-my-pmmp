@@ -16,8 +16,18 @@ namespace thebigcrafter\omp;
 use Symfony\Component\Filesystem\Filesystem;
 use thebigcrafter\omp\constants\Languages;
 use thebigcrafter\omp\lang\Locale;
+use function array_merge;
+use function fclose;
+use function file_get_contents;
+use function is_array;
 use function is_dir;
+use function is_resource;
+use function json_decode;
+use function json_encode;
 use function mkdir;
+use function stream_get_contents;
+use const JSON_PRETTY_PRINT;
+use const JSON_UNESCAPED_UNICODE;
 
 class Language
 {
@@ -49,6 +59,28 @@ class Language
 
             if (!$fs->exists($languageFilePath)) {
                 OhMyPMMP::getInstance()->saveResource("lang/$lang.json");
+                continue;
+            }
+
+            $resource = OhMyPMMP::getInstance()->getResource("lang/$lang.json");
+            if (!is_resource($resource)) {
+                continue;
+            }
+
+            $defaultJson = stream_get_contents($resource);
+            fclose($resource);
+            $defaultTranslations = json_decode($defaultJson ?: "", true);
+            $customTranslations = json_decode(file_get_contents($languageFilePath) ?: "", true);
+            if (!is_array($defaultTranslations) || !is_array($customTranslations)) {
+                continue;
+            }
+
+            $mergedTranslations = array_merge($defaultTranslations, $customTranslations);
+            if ($mergedTranslations !== $customTranslations) {
+                $json = json_encode($mergedTranslations, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+                if ($json !== false) {
+                    $fs->dumpFile($languageFilePath, $json . "\n");
+                }
             }
         }
     }
