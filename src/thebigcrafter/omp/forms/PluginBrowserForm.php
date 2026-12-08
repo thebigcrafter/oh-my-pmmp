@@ -26,6 +26,7 @@ use SOFe\AwaitGenerator\Await;
 use thebigcrafter\omp\commands\subcommands\InstallCommand;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
+use thebigcrafter\omp\types\API;
 use thebigcrafter\omp\types\Dependency;
 use thebigcrafter\omp\types\Plugin;
 use thebigcrafter\omp\types\PluginVersion;
@@ -146,7 +147,6 @@ final class PluginBrowserForm
 
     private static function showInfo(Player $player, string $pluginName, string $versionName, Plugin $plugin, PluginVersion $version) : Generator
     {
-        $api = $version->getSupportedAPI();
         $dependencies = array_map(
             static fn(Dependency $dependency) : string => sprintf(
                 "%s v%s (%s)",
@@ -169,8 +169,7 @@ final class PluginBrowserForm
             Language::translate("commands.show.form.description_url", ["description_url" => $version->getDescriptionUrl()]),
             Language::translate("commands.show.form.changelog_url", ["changelog_url" => $version->getChangelogUrl()]),
             Language::translate("commands.show.form.api", [
-                "from" => $api->getMinimumSupportedVersion(),
-                "to" => $api->getMaximumSupportedVersion()
+                "api" => API::formatRanges($version->getSupportedAPIs())
             ]),
             Language::translate("commands.show.form.deps", []) . implode(", ", $dependencies)
         ];

@@ -43,7 +43,7 @@
     "commands.show.form.score": "Score: {{score}}",
     "commands.show.form.description_url": "Description URL: {{description_url}}",
     "commands.show.form.changelog_url": "Changelog URL: {{changelog_url}}",
-    "commands.show.form.api": "Supports from {{from}} to {{to}}",
+    "commands.show.form.api": "Supports API ranges: {{api}}",
     "commands.show.form.deps": "Dependencies: ",
     "commands.show.form.dep_1": "[OPTIONAL] {{name}} v{{version}}",
     "commands.show.form.dep_2": "[REQUIRED] {{name}} v{{version}}",

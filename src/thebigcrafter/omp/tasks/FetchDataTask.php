@@ -68,9 +68,22 @@ class FetchDataTask extends AsyncTask
                 || (!is_string($pl["id"] ?? null) && !is_numeric($pl["id"] ?? null))
                 || !is_string($pl["name"] ?? null)
                 || !is_string($pl["version"] ?? null)
-                || !is_array($pl["api"][0] ?? null)
-                || !is_string($pl["api"][0]["from"] ?? null)
-                || !is_string($pl["api"][0]["to"] ?? null)) {
+                || !is_array($pl["api"] ?? null)) {
+                continue;
+            }
+
+            $apiRanges = [];
+            foreach ($pl["api"] as $apiRange) {
+                if (!is_array($apiRange)
+                    || !is_string($apiRange["from"] ?? null)
+                    || !is_string($apiRange["to"] ?? null)
+                    || !Utils::isVersionInRange($apiRange["to"], $apiRange["from"], $apiRange["to"])) {
+                    continue;
+                }
+
+                $apiRanges[] = new API($apiRange["from"], $apiRange["to"]);
+            }
+            if ($apiRanges === []) {
                 continue;
             }
 
@@ -79,7 +92,8 @@ class FetchDataTask extends AsyncTask
                 continue;
             }
 
-            if (OhMyPMMP::getInstance()->getConfig()->get("skipIncompatiblePlugins") && !Utils::isVersionInRange(OhMyPMMP::getInstance()->getServer()->getApiVersion(), $pl["api"][0]["from"], $pl["api"][0]["to"])) {
+            if (OhMyPMMP::getInstance()->getConfig()->get("skipIncompatiblePlugins")
+                && !Utils::isVersionInAnyRange(OhMyPMMP::getInstance()->getServer()->getApiVersion(), $apiRanges)) {
                 continue;
             }
 
@@ -116,7 +130,7 @@ class FetchDataTask extends AsyncTask
                     is_numeric($pl["score"] ?? null) ? (int) $pl["score"] : null,
                     $releasePage,
                     $releasePage,
-                    new API($pl["api"][0]["from"], $pl["api"][0]["to"]),
+                    $apiRanges,
                     $dependencies,
                     $artifact["sha256"]
                 )

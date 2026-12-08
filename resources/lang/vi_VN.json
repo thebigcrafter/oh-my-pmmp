@@ -43,7 +43,7 @@
     "commands.show.form.score": "Điểm đánh giá: {{score}}",
     "commands.show.form.description_url": "Liên kết mô tả: {{description_url}}",
     "commands.show.form.changelog_url": "Liên kết nhật ký thay đổi: {{changelog_url}}",
-    "commands.show.form.api": "Hỗ trợ API từ {{from}} đến {{to}}",
+    "commands.show.form.api": "Hỗ trợ các dải API: {{api}}",
     "commands.show.form.deps": "Thư viện phụ thuộc: ",
     "commands.show.form.dep_1": "[TÙY CHỌN] {{name}} v{{version}}",
     "commands.show.form.dep_2": "[BẮT BUỘC] {{name}} v{{version}}",

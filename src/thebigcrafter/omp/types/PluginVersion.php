@@ -15,6 +15,7 @@ namespace thebigcrafter\omp\types;
 
 class PluginVersion {
     /**
+     * @param API[]        $apiRanges
      * @param Dependency[] $deps
      */
     public function __construct(
@@ -24,7 +25,7 @@ class PluginVersion {
         private readonly ?int   $score,
         private readonly string $description_url,
         private readonly string $changelog_url,
-        private readonly API    $api,
+        private readonly array $apiRanges,
         private readonly array $deps,
         private readonly string $sha256
     ) {}
@@ -51,8 +52,11 @@ class PluginVersion {
         return $this->changelog_url;
     }
 
-    public function getSupportedAPI() : API {
-        return $this->api;
+    /**
+     * @return API[]
+     */
+    public function getSupportedAPIs() : array {
+        return $this->apiRanges;
     }
 
     /**

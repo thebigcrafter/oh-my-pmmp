@@ -16,6 +16,7 @@ namespace thebigcrafter\omp\utils;
 use InvalidArgumentException;
 use Symfony\Component\Filesystem\Path;
 use thebigcrafter\omp\OhMyPMMP;
+use thebigcrafter\omp\types\API;
 use function preg_match;
 use function str_ends_with;
 use function trim;
@@ -69,6 +70,24 @@ class Utils
     public static function isVersionInRange(string $checkVersion, string $minVersion, string $maxVersion) : bool
     {
         return version_compare($checkVersion, $minVersion, ">=") && version_compare($checkVersion, $maxVersion, "<=");
+    }
+
+    /**
+     * @param API[] $ranges
+     */
+    public static function isVersionInAnyRange(string $checkVersion, array $ranges) : bool
+    {
+        foreach ($ranges as $range) {
+            if (self::isVersionInRange(
+                $checkVersion,
+                $range->getMinimumSupportedVersion(),
+                $range->getMaximumSupportedVersion()
+            )) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 }

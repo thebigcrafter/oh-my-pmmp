@@ -120,11 +120,9 @@ final class InstalledPluginsPool
                 continue;
             }
 
-            $api = $release->getSupportedAPI();
-            if (!Utils::isVersionInRange(
+            if (!Utils::isVersionInAnyRange(
                 OhMyPMMP::getInstance()->getServer()->getApiVersion(),
-                $api->getMinimumSupportedVersion(),
-                $api->getMaximumSupportedVersion()
+                $release->getSupportedAPIs()
             )) {
                 continue;
             }

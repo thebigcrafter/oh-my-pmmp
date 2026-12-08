@@ -19,6 +19,7 @@ use CortexPE\Commando\exception\ArgumentOrderException;
 use pocketmine\command\CommandSender;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
+use thebigcrafter\omp\types\API;
 use function implode;
 use function is_null;
 
@@ -72,7 +73,7 @@ class ShowCommand extends BaseSubCommand
         $sender->sendMessage(Language::translate("commands.show.form.score", ["score" => $info->getScore()]));
         $sender->sendMessage(Language::translate("commands.show.form.description_url", ["description_url" => $info->getDescriptionUrl()]));
         $sender->sendMessage(Language::translate("commands.show.form.changelog_url", ["changelog_url" => $info->getChangelogUrl()]));
-        $sender->sendMessage(Language::translate("commands.show.form.api", ["from" => $info->getSupportedAPI()->getMinimumSupportedVersion(), "to" => $info->getSupportedAPI()->getMaximumSupportedVersion()]));
+        $sender->sendMessage(Language::translate("commands.show.form.api", ["api" => API::formatRanges($info->getSupportedAPIs())]));
         $sender->sendMessage(Language::translate("commands.show.form.deps", []));
 
         foreach($info->getDependencies() as $dep) {

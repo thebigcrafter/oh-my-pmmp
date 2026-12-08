@@ -27,6 +27,7 @@ use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
 use thebigcrafter\omp\pool\InstalledPluginsPool;
 use thebigcrafter\omp\pool\PoggitPluginsPool;
+use thebigcrafter\omp\types\API;
 use thebigcrafter\omp\utils\Internet;
 use thebigcrafter\omp\utils\Utils;
 use function hash;
@@ -68,13 +69,13 @@ class InstallCommand extends BaseSubCommand
 
         $info = $pluginVersion["plugin"];
         $latestVersion = (string) $pluginVersion["version"];
-        $api = $info->getSupportedAPI();
+        $apiRanges = $info->getSupportedAPIs();
         $serverApi = OhMyPMMP::getInstance()->getServer()->getApiVersion();
-        if (!Utils::isVersionInRange($serverApi, $api->getMinimumSupportedVersion(), $api->getMaximumSupportedVersion())) {
+        if (!Utils::isVersionInAnyRange($serverApi, $apiRanges)) {
             $sender->sendMessage(Language::translate("commands.install.incompatible", [
                 "name" => $name,
                 "serverApi" => $serverApi,
-                "pluginApi" => $api->getMinimumSupportedVersion() . " -> " . $api->getMaximumSupportedVersion()
+                "pluginApi" => API::formatRanges($apiRanges)
             ]));
             return;
         }
