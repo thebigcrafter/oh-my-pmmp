@@ -13,8 +13,12 @@ declare(strict_types=1);
 
 namespace thebigcrafter\omp\utils;
 
+use InvalidArgumentException;
 use Symfony\Component\Filesystem\Path;
 use thebigcrafter\omp\OhMyPMMP;
+use function preg_match;
+use function str_ends_with;
+use function trim;
 use function version_compare;
 
 class Utils
@@ -25,6 +29,8 @@ class Utils
      */
     public static function generatePluginFolderPathWithName(string $name) : string
     {
+        self::assertValidPluginName($name);
+
         return Path::join(OhMyPMMP::getInstance()->getServer()->getDataPath(), "plugins/$name");
     }
 
@@ -34,7 +40,26 @@ class Utils
      */
     public static function generatePluginFilePathWithName(string $name) : string
     {
+        self::assertValidPluginName($name);
+
         return Path::join(OhMyPMMP::getInstance()->getServer()->getDataPath(), "plugins", "$name.phar");
+    }
+
+    public static function isValidPluginName(string $name) : bool
+    {
+        return $name !== ""
+            && $name !== "."
+            && $name !== ".."
+            && trim($name) === $name
+            && !str_ends_with($name, ".")
+            && preg_match('/\\A[A-Za-z0-9 _.-]+\\z/', $name) === 1;
+    }
+
+    private static function assertValidPluginName(string $name) : void
+    {
+        if (!self::isValidPluginName($name)) {
+            throw new InvalidArgumentException("Invalid plugin name");
+        }
     }
 
     /**

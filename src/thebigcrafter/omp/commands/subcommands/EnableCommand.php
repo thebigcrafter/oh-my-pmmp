@@ -44,6 +44,11 @@ class EnableCommand extends BaseSubCommand
     public function onRun(CommandSender $sender, string $aliasUsed, array $args) : void
     {
         $name = $args["name"];
+        if (!Utils::isValidPluginName($name)) {
+            $sender->sendMessage(Language::translate("commands.enable.failed", ["name" => $name]));
+            return;
+        }
+
         $newPluginFilePath = Utils::generatePluginFilePathWithName($name);
         $oldPluginFilePath = Path::join(OhMyPMMP::getInstance()->getServer()->getPluginPath(), "..", "disabled_plugins", "$name.phar");
 

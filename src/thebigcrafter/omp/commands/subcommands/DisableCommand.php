@@ -44,6 +44,11 @@ class DisableCommand extends BaseSubCommand
     public function onRun(CommandSender $sender, string $aliasUsed, array $args) : void
     {
         $name = $args["name"];
+        if (!Utils::isValidPluginName($name)) {
+            $sender->sendMessage(Language::translate("commands.disable.failed", ["name" => $name]));
+            return;
+        }
+
         $oldPluginFilePath = Utils::generatePluginFilePathWithName($name);
         $newPluginFilePath = Path::join(OhMyPMMP::getInstance()->getServer()->getDataPath(), "disabled_plugins", "$name.phar");
 

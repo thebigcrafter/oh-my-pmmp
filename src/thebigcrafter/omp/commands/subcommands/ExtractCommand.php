@@ -44,6 +44,11 @@ class ExtractCommand extends BaseSubCommand
     {
         $fs = new Filesystem();
         $name = $args["name"];
+        if (!Utils::isValidPluginName($name)) {
+            $sender->sendMessage(Language::translate("commands.extract.failed", ["name" => $name]));
+            return;
+        }
+
         $pluginFilePath = Utils::generatePluginFilePathWithName($name);
 
         if (!$fs->exists($pluginFilePath)) {

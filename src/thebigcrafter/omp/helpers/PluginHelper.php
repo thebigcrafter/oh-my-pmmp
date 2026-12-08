@@ -34,6 +34,8 @@ class PluginHelper
      */
     public static function remove(string $name, bool $wipeData) : Generator
     {
+        Utils::isValidPluginName($name) || throw new Exception("Invalid plugin name");
+
         return yield from Await::promise(function (Closure $resolve, Closure $reject) use ($name, $wipeData) {
             $pluginFilePath = Utils::generatePluginFilePathWithName($name);
             $pluginFolderPath = Utils::generatePluginFolderPathWithName($name);

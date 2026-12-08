@@ -48,6 +48,11 @@ class InstallCommand extends BaseSubCommand
      */
     public static function installPlugin(CommandSender $sender, string $name, ?string $version = null) : void
     {
+        if (!Utils::isValidPluginName($name)) {
+            $sender->sendMessage(Language::translate("commands.install.failed_1", ["name" => $name]));
+            return;
+        }
+
         $plugin = PoggitPluginsPool::getItem($name);
 
         if (!PoggitHelper::pluginExist($name)) {
