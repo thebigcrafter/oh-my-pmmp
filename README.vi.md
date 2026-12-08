@@ -29,12 +29,6 @@ Trước khi tham gia cộng đồng, vui lòng đọc [Quy tắc ứng xử](ht
 
 Xem hướng dẫn [Đóng góp](https://github.com/thebigcrafter/oh-my-pmmp/blob/main/CONTRIBUTING.md) để biết thêm chi tiết.
 
-# Cảm ơn đặc biệt
-
-<a href="https://www.jetbrains.com/community/opensource/#support"><img src="https://resources.jetbrains.com/storage/products/company/brand/logos/jb_beam.svg" alt="Logo JetBrains"></a>
-
-[JetBrains](https://jetbrains.com), đơn vị phát triển PhpStorm, hỗ trợ Oh My PMMP bằng [giấy phép dành cho dự án mã nguồn mở](https://www.jetbrains.com/community/opensource/#support).
-
 # Giấy phép
 
 Phát hành theo [Giấy phép Công cộng GNU phiên bản 3.0](https://github.com/thebigcrafter/oh-my-pmmp/blob/main/LICENSE).
