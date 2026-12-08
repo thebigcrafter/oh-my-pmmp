@@ -3,32 +3,41 @@ name: Build
 on:
   push:
 
+permissions: {}
+
 jobs:
   build-phar:
     name: Build PHAR file
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     strategy:
       fail-fast: false
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Setup PHP 🐘
-        uses: pmmp/setup-php-action@3.2.0
+        uses: pmmp/setup-php-action@3c38c259834f945351a662392836d90eb08abff0 # 3.2.0
         with:
           php-version: 8.2
           install-path: "./bin"
           pm-version-major: "5"
-  
-      - uses: SOF3/pharynx@v0.1
+
+      - uses: SOF3/pharynx@6926183c038643556b2cb2609e01fd18004794fe # v0.1
         id: pharynx
         with:
           pharynx-version: "0.3.6"
 
-      - run: mv ${{steps.pharynx.outputs.output-phar}} ./oh-my-pmmp.phar
-            
-      - uses: actions/upload-artifact@v7
+      - name: Rename PHAR artifact
+        env:
+          PHAR_PATH: ${{ steps.pharynx.outputs.output-phar }}
+        run: mv -- "$PHAR_PATH" ./oh-my-pmmp.phar
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: oh-my-pmmp
           path: ./oh-my-pmmp.phar

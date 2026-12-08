@@ -15,11 +15,14 @@ namespace thebigcrafter\omp\constants;
 
 use function ctype_digit;
 use function hash_equals;
+use function is_array;
+use function is_int;
+use function is_string;
 use function parse_url;
 use function preg_match;
 use function preg_replace;
-use function strtolower;
 use function str_starts_with;
+use function strtolower;
 use function trim;
 
 final class PoggitArchive
@@ -34,10 +37,10 @@ final class PoggitArchive
      */
     public static function getReleasePageUrl(array $release) : string
     {
-        $projectId = (string) ($release["project_id"] ?? "");
-        $releaseId = (string) ($release["id"] ?? "");
-        $projectName = (string) ($release["project_name"] ?? $release["name"] ?? "");
-        if (!ctype_digit($projectId) || !ctype_digit($releaseId) || $projectName === "") {
+        $projectId = self::numericIdToString($release["project_id"] ?? null);
+        $releaseId = self::numericIdToString($release["id"] ?? null);
+        $projectName = $release["project_name"] ?? $release["name"] ?? null;
+        if ($projectId === null || $releaseId === null || !is_string($projectName) || trim($projectName) === "") {
             return self::BASE_URL . "/";
         }
 
@@ -57,16 +60,28 @@ final class PoggitArchive
      */
     public static function getVerifiedArtifact(array $release, array $downloads) : ?array
     {
-        $releaseId = (string) ($release["id"] ?? "");
-        if (!ctype_digit($releaseId)) {
+        $releaseId = self::numericIdToString($release["id"] ?? null);
+        if ($releaseId === null) {
             return null;
         }
 
         $artifact = $downloads[$releaseId] ?? null;
-        if (!is_array($artifact)
-            || (string) ($artifact["id"] ?? "") !== $releaseId
-            || ($artifact["name"] ?? null) !== ($release["name"] ?? null)
-            || ($artifact["version"] ?? null) !== ($release["version"] ?? null)
+        if (!is_array($artifact)) {
+            return null;
+        }
+
+        $artifactId = self::numericIdToString($artifact["id"] ?? null);
+        $artifactName = $artifact["name"] ?? null;
+        $artifactVersion = $artifact["version"] ?? null;
+        $releaseName = $release["name"] ?? null;
+        $releaseVersion = $release["version"] ?? null;
+        if ($artifactId !== $releaseId
+            || !is_string($artifactName)
+            || !is_string($artifactVersion)
+            || !is_string($releaseName)
+            || !is_string($releaseVersion)
+            || $artifactName !== $releaseName
+            || $artifactVersion !== $releaseVersion
             || ($artifact["status"] ?? null) !== "uploaded"
             || ($artifact["remote_repo"] ?? null) !== self::ARTIFACT_REPOSITORY) {
             return null;
@@ -95,5 +110,14 @@ final class PoggitArchive
         }
 
         return ["url" => $url, "sha256" => strtolower($sha256)];
+    }
+
+    private static function numericIdToString(mixed $value) : ?string
+    {
+        if (is_int($value)) {
+            return $value >= 0 ? (string) $value : null;
+        }
+
+        return is_string($value) && ctype_digit($value) ? $value : null;
     }
 }

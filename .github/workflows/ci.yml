@@ -4,25 +4,33 @@ on:
   push:
   pull_request:
 
+permissions: {}
+
 jobs:
   phpstan:
     name: PHPStan analysis
     runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
+    permissions:
+      contents: read
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Setup PHP 🐘
-        uses: pmmp/setup-php-action@3.2.0
+        uses: pmmp/setup-php-action@3c38c259834f945351a662392836d90eb08abff0 # 3.2.0
         with:
           php-version: 8.2
           install-path: "./bin"
           pm-version-major: "5"
 
-      - uses: "ramsey/composer-install@v4"
+      - uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
+        with:
+          composer-options: "--no-scripts --no-plugins"
+
+      - name: Audit Composer dependencies
+        run: composer audit --locked --abandoned=report
 
       - name: Run PHPStan 🔍
         run: composer run-script analyse
@@ -30,20 +38,22 @@ jobs:
   codestyle:
     name: Code Style checks
     runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
+    permissions:
+      contents: read
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Setup PHP 🐘
-        uses: shivammathur/setup-php@2.40.0
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: 8.2
-          tools: php-cs-fixer
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: ramsey/composer-install@26d8a556604053a9612623447203a691f406fbe6 # v4
+        with:
+          composer-options: "--no-scripts --no-plugins"
 
       - name: Run PHP-CS-Fixer 🔍
-        run: php-cs-fixer fix --dry-run --ansi --diff
+        run: composer run-script check-cs
