@@ -25,6 +25,7 @@ class UpdateChecker
         $plugin->getServer()->getAsyncPool()->submitTask(new CheckForUpdates(
             $plugin->getDescription()->getName(),
             $plugin->getDescription()->getVersion(),
+            $plugin->getServer()->getApiVersion(),
             $autoUpdate,
             $autoUpdate ? $plugin->getInstalledPharPath() : null
         ));

@@ -19,6 +19,8 @@ use pocketmine\utils\InternetRequestResult;
 use thebigcrafter\omp\constants\PoggitArchive;
 use thebigcrafter\omp\Language;
 use thebigcrafter\omp\OhMyPMMP;
+use thebigcrafter\omp\types\API;
+use thebigcrafter\omp\utils\Utils;
 use function basename;
 use function dirname;
 use function file_put_contents;
@@ -48,6 +50,7 @@ final class CheckForUpdates extends AsyncTask
     public function __construct(
         private readonly string $name,
         private readonly string $currentVersion,
+        private readonly string $serverApiVersion,
         private readonly bool $autoUpdate = false,
         private readonly ?string $pluginFilePath = null
     )
@@ -75,7 +78,8 @@ final class CheckForUpdates extends AsyncTask
             if (!is_array($release)
                 || ($release["name"] ?? null) !== $this->name
                 || !is_string($release["version"] ?? null)
-                || version_compare($release["version"], $this->highestVersion, "<=")) {
+                || version_compare($release["version"], $this->highestVersion, "<=")
+                || !$this->isCompatibleWithServerApi($release)) {
                 continue;
             }
 
@@ -187,5 +191,29 @@ final class CheckForUpdates extends AsyncTask
 
         @unlink($backupFilePath);
         return true;
+    }
+
+    /**
+     * @param array<string, mixed> $release
+     */
+    private function isCompatibleWithServerApi(array $release) : bool
+    {
+        if (!is_array($release["api"] ?? null)) {
+            return false;
+        }
+
+        $ranges = [];
+        foreach ($release["api"] as $range) {
+            if (!is_array($range)
+                || !is_string($range["from"] ?? null)
+                || !is_string($range["to"] ?? null)
+                || !version_compare($range["to"], $range["from"], ">=")) {
+                continue;
+            }
+
+            $ranges[] = new API($range["from"], $range["to"]);
+        }
+
+        return Utils::isVersionInAnyRange($this->serverApiVersion, $ranges);
     }
 }
