@@ -25,6 +25,7 @@ use function array_slice;
 use function ceil;
 use function count;
 use function implode;
+use function is_int;
 use function max;
 use function min;
 
@@ -46,13 +47,19 @@ class ListCommand extends BaseSubCommand
     public function onRun(CommandSender $sender, string $aliasUsed, array $args) : void
     {
         $page = isset($args["page"]) ? (int) $args["page"] : 0;
-        /** @var int $pluginsPerPage */
-        $pluginsPerPage = OhMyPMMP::getInstance()->getConfig()->get("pluginsPerPage");
-        $totalPages = ceil(count(PoggitPluginsPool::getPool()) / $pluginsPerPage);
-        $page = max(0, min($page, $totalPages - 1));
+        $pluginsPerPageConfig = OhMyPMMP::getInstance()->getConfig()->get("pluginsPerPage", 10);
+        $pluginsPerPage = is_int($pluginsPerPageConfig) ? max(1, $pluginsPerPageConfig) : 10;
+        $plugins = PoggitPluginsPool::getPool();
+        if ($plugins === []) {
+            $sender->sendMessage(Language::translate("commands.list.empty", []));
+            return;
+        }
+
+        $totalPages = (int) ceil(count($plugins) / $pluginsPerPage);
+        $page = max(0, min($page, max(0, $totalPages - 1)));
         $offset = $page * $pluginsPerPage;
         /** @var array{name: string, plugin: Plugin} $pluginsOnPage */
-        $pluginsOnPage = array_slice(PoggitPluginsPool::getPool(), $offset, $pluginsPerPage);
+        $pluginsOnPage = array_slice($plugins, $offset, $pluginsPerPage);
 
         foreach ($pluginsOnPage as $name => $plugin) {
             $sender->sendMessage(Language::translate("commands.list.form.name", ["name" => $name]));

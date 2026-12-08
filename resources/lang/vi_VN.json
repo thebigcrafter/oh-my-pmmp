@@ -21,6 +21,7 @@
     "commands.remove.failed": "Không tìm thấy {{name}}",
 
     "commands.list.description": "Liệt kê plugin có trong kho lưu trữ.",
+    "commands.list.empty": "Không tìm thấy plugin có thể tải trong kho lưu trữ.",
     "commands.list.form.name": "Tên: {{name}}",
     "commands.list.form.license": "Giấy phép: {{license}}",
     "commands.list.form.versions": "Các phiên bản: {{versions}}",

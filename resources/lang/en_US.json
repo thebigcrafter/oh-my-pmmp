@@ -21,6 +21,7 @@
     "commands.remove.failed": "{{name}} not found",
 
     "commands.list.description": "List plugins available in the archive.",
+    "commands.list.empty": "No downloadable plugins were found in the archive.",
     "commands.list.form.name": "Name: {{name}}",
     "commands.list.form.license": "License: {{license}}",
     "commands.list.form.versions": "Versions: {{versions}}",
