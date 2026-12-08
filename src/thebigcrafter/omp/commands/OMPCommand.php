@@ -85,7 +85,7 @@ class OMPCommand extends BaseCommand
     {
         $usage = $this->getUsage();
         if ($usage instanceof Translatable) {
-            $usage = $this->currentSender->getServer()->getLanguage()->translateString($usage);
+            $usage = $this->currentSender->getServer()->getLanguage()->translate($usage);
         }
 
         $this->currentSender->sendMessage(Language::translate("commands.usage", ["usage" => $usage]));
